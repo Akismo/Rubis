@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-ruby: #E81D25;
+  --color-gold: #D4AF37;
+  --color-deep-black: #645D5D;
+  --color-off-white: #F6D6D5;
+  --color-dust-grey: #D4CBCB;
+  --color-soft-blush: #F6D6D5;
+  --color-racing-red: #E81D25;
+  --color-taupe-grey: #645D5D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-soft-blush text-taupe-grey antialiased overflow-x-hidden font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold leading-tight tracking-tight text-taupe-grey;
+  }
+  h1 {
+    @apply text-3xl md:text-5xl lg:text-7xl;
+  }
+  p {
+    @apply text-sm md:text-base leading-relaxed tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  .text-gradient-ruby {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ruby to-ruby/70;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px] flex items-center justify-center;
+  }
+}

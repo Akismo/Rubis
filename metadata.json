@@ -1,0 +1,7 @@
+{
+  "name": "Rubis Entreprises - Transformation Digitale & Innovation",
+  "description": "Rubis Entreprises est un fournisseur technologique B2B premium en Côte d’Ivoire, spécialisé en infrastructures réseau, fibre optique, sécurité et solutions digitales.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
