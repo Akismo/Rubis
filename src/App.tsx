@@ -7,6 +7,7 @@ import { MessageSquare, Phone } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { CONTACT } from './data/catalog';
+import { getCollection, getShopProduct } from './data/shop';
 
 // Pages
 import HomePage from './pages/Home';
@@ -16,6 +17,7 @@ import PortfolioPage from './pages/Portfolio';
 import ContactPage from './pages/Contact';
 import ProductsPage from './pages/Products';
 import ProductDetailPage from './pages/ProductDetail';
+import CollectionPage from './pages/Collection';
 import CertificationsPage from './pages/Certifications';
 import BoutiqueLayout from './layouts/BoutiqueLayout';
 
@@ -81,12 +83,23 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const title =
-      PAGE_TITLES[pathname] ??
-      (pathname.startsWith('/boutique/produits/')
-        ? 'Fiche solution — Rubis Entreprises IRT'
-        : 'Rubis Entreprises IRT — Solutions technologiques & communication unifiée');
-    document.title = title;
+    const segment = (path: string) => {
+      try {
+        return decodeURIComponent(path.split('/')[3] ?? '');
+      } catch {
+        return path.split('/')[3] ?? '';
+      }
+    };
+
+    let title = PAGE_TITLES[pathname];
+    if (!title && pathname.startsWith('/boutique/produits/')) {
+      const product = getShopProduct(segment(pathname));
+      title = product ? `${product.name} — Rubis Entreprises IRT` : 'Fiche solution — Rubis Entreprises IRT';
+    } else if (!title && pathname.startsWith('/boutique/collections/')) {
+      const collection = getCollection(segment(pathname));
+      title = collection ? `${collection.name} — Rubis Entreprises IRT` : 'Collection — Rubis Entreprises IRT';
+    }
+    document.title = title ?? 'Rubis Entreprises IRT — Solutions technologiques & communication unifiée';
   }, [pathname]);
 
   useEffect(() => {
@@ -128,6 +141,7 @@ export default function App() {
             <Route path="/boutique" element={<Navigate to="/boutique/produits" replace />} />
             <Route path="/boutique/produits" element={<BoutiqueLayout><ProductsPage /></BoutiqueLayout>} />
             <Route path="/boutique/produits/:slug" element={<BoutiqueLayout><ProductDetailPage /></BoutiqueLayout>} />
+            <Route path="/boutique/collections/:id" element={<BoutiqueLayout><CollectionPage /></BoutiqueLayout>} />
             <Route path="/boutique/certifications" element={<BoutiqueLayout><CertificationsPage /></BoutiqueLayout>} />
             {/* Anciennes pages retirées : redirections vers les pages équivalentes */}
             <Route path="/boutique/profil" element={<Navigate to="/about" replace />} />

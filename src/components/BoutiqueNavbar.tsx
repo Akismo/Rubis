@@ -6,6 +6,8 @@ import { CONTACT } from '../data/catalog';
 
 const LINKS = [
   { name: 'Catalogue produits', href: '/boutique/produits' },
+  { name: 'Fanvil V Series', href: '/boutique/collections/fanvil-v-series' },
+  { name: 'Zycoo CooVox T-Series', href: '/boutique/collections/zycoo-coovox-t-series' },
   { name: 'Certifications', href: '/boutique/certifications' },
 ];
 
@@ -74,7 +76,7 @@ export default function BoutiqueNavbar() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Rechercher une solution…"
+              placeholder="Rechercher un produit, une solution…"
               className="h-10 w-full rounded-full border border-white/12 bg-white/[0.04] pl-10 pr-4 text-[13px] text-ivory outline-none transition-colors placeholder:text-mist/50 focus:border-ruby/70 focus:bg-white/[0.07]"
             />
           </form>

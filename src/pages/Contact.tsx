@@ -14,6 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { CONTACT, EXPERTISES, getProduct, type ExpertiseId } from '../data/catalog';
+import { getShopProduct } from '../data/shop';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
@@ -51,16 +52,25 @@ const CHANNELS = [
 
 export default function ContactPage() {
   const [params] = useSearchParams();
-  const product = getProduct(params.get('produit') ?? undefined);
+  const productSlug = params.get('produit') ?? undefined;
+  const familyProduct = getProduct(productSlug);
+  const shopProduct = getShopProduct(productSlug);
+  const productName = shopProduct?.name ?? familyProduct?.name;
   const formRef = useRef<HTMLFormElement>(null);
 
   const [nom, setNom] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [email, setEmail] = useState('');
   const [telephone, setTelephone] = useState('');
-  const [expertise, setExpertise] = useState<string>(product?.expertise ?? '');
+  const [expertise, setExpertise] = useState<string>(
+    familyProduct?.expertise ?? (shopProduct ? 'telephonie' : '')
+  );
   const [message, setMessage] = useState(
-    product ? `Bonjour, je souhaite échanger au sujet de : ${product.name}.` : ''
+    shopProduct
+      ? `Bonjour, je souhaite obtenir un devis pour : ${shopProduct.name} (${shopProduct.brand}, ${shopProduct.category}).`
+      : familyProduct
+        ? `Bonjour, je souhaite échanger au sujet de : ${familyProduct.name}.`
+        : ''
   );
   const [sent, setSent] = useState<'email' | 'whatsapp' | null>(null);
 
@@ -217,9 +227,9 @@ export default function ContactPage() {
                   vous gardez la main jusqu’à l’envoi.
                 </p>
 
-                {product && (
+                {productName && (
                   <p className="mt-5 rounded-xl border border-ruby/30 bg-ruby/10 px-4 py-3 text-[13px] leading-relaxed text-ivory">
-                    Demande concernant : <strong className="font-semibold">{product.name}</strong>
+                    Demande concernant : <strong className="font-semibold">{productName}</strong>
                   </p>
                 )}
 

@@ -20,11 +20,11 @@ import {
   MEDIA,
   METHODE,
   PRODUCTS,
-  PRODUCT_CATEGORIES,
   SCENARIOS,
   STATS,
   type Expertise,
 } from '../data/catalog';
+import { SHOP_COLLECTIONS_LIST, SHOP_PRODUCTS } from '../data/shop';
 import { EASE } from '../lib/motion';
 import Counter from '../components/Counter';
 import CTASection from '../components/CTASection';
@@ -32,6 +32,7 @@ import Marquee from '../components/Marquee';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import SpotlightCard from '../components/SpotlightCard';
+import CollectionCard from '../components/shop/CollectionCard';
 
 /* -------------------------------------------------------------------------- */
 /*  Héro                                                                      */
@@ -650,14 +651,14 @@ function ShopTeaser() {
             kicker="La boutique Rubis"
             title={
               <>
-                Le catalogue, <span className="text-outline">famille par famille.</span>
+                Le matériel, <span className="text-outline">modèle par modèle.</span>
               </>
             }
-            text={`${PRODUCTS.length} familles de solutions issues de notre catalogue : informatique, réseaux, télécoms, téléphonie IP et audiovisuel. Chaque fiche précise ce que nous fournissons, installons et configurons.`}
+            text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil V Series et autocommutateurs Zycoo CooVox T-Series — documentés à partir des fiches officielles, avec comparatif de gamme et devis. Sans oublier les ${PRODUCTS.length} familles de solutions Rubis.`}
           />
           <Reveal delay={0.1} className="mt-9 flex flex-wrap gap-3.5">
             <Link to="/boutique/produits" className="btn-primary group">
-              Explorer le catalogue
+              Explorer la boutique
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
             <a href={CONTACT.catalogue} target="_blank" rel="noopener noreferrer" className="btn-outline">
@@ -665,44 +666,33 @@ function ShopTeaser() {
               Catalogue PDF
             </a>
           </Reveal>
+          <Reveal delay={0.16} className="mt-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70">Familles de solutions</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {EXPERTISES.map((expertise) => {
+                const count = PRODUCTS.filter((p) => p.expertise === expertise.id).length;
+                return (
+                  <Link
+                    key={expertise.id}
+                    to={`/boutique/produits?cat=${expertise.id}`}
+                    className="chip transition-colors duration-300 hover:border-ruby/50 hover:text-ivory"
+                  >
+                    <span className="text-ruby">{expertise.index}</span>
+                    {expertise.title}
+                    <span className="text-mist/60">{count}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </Reveal>
         </div>
 
         <div className="grid min-w-0 gap-4">
-          {EXPERTISES.map((expertise, index) => {
-            const count = PRODUCTS.filter((p) => p.expertise === expertise.id).length;
-            const category = PRODUCT_CATEGORIES.find((c) => c.id === expertise.id);
-            return (
-              <Reveal key={expertise.id} delay={index * 0.06} className="min-w-0">
-                <Link
-                  to={`/boutique/produits?cat=${expertise.id}`}
-                  className="group flex items-center gap-5 rounded-2xl border border-white/10 bg-night/60 p-4 transition-all duration-500 hover:border-ruby/45 hover:bg-night sm:p-5"
-                >
-                  <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-32">
-                    <img
-                      src={expertise.image}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" />
-                    <span className="absolute bottom-1.5 left-2 font-mono text-[10px] text-ivory/80">{expertise.index}</span>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">{category?.title}</p>
-                    <h3 className="mt-1.5 truncate font-display text-lg font-bold tracking-[-0.01em] sm:text-xl">
-                      {expertise.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] text-mist">
-                      {count} {count > 1 ? 'familles de solutions' : 'famille de solutions'}
-                    </p>
-                  </div>
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/12 text-ivory/70 transition-all duration-300 group-hover:border-ruby group-hover:bg-ruby group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
+          {SHOP_COLLECTIONS_LIST.map((collection, index) => (
+            <Reveal key={collection.slug} delay={index * 0.08} className="min-w-0">
+              <CollectionCard collection={collection} variant="compact" />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

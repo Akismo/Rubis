@@ -49,6 +49,21 @@ export default function Footer() {
                 Catalogue PDF
               </a>
             </div>
+            <div className="mt-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70">Collections boutique</p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/70">
+                <li>
+                  <Link to="/boutique/collections/fanvil-v-series" className="transition-colors hover:text-ivory">
+                    Fanvil V Series
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/boutique/collections/zycoo-coovox-t-series" className="transition-colors hover:text-ivory">
+                    Zycoo CooVox T-Series
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div>

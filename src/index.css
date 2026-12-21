@@ -171,6 +171,35 @@
     color: transparent;
     -webkit-text-stroke: 1px rgba(244, 240, 232, 0.16);
   }
+
+  /* — Scènes studio des visuels produits (boutique) — */
+  .stage-pearl {
+    --stage-grid: rgba(7, 7, 10, 0.06);
+    color: #07070a;
+    background:
+      radial-gradient(90% 70% at 50% 2%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 253, 247, 0) 62%),
+      radial-gradient(120% 95% at 50% 10%, #fbf7ef 0%, #ece4d5 48%, #d2c8b6 100%);
+  }
+  .stage-slate {
+    --stage-grid: rgba(244, 240, 232, 0.06);
+    color: #f4f0e8;
+    background:
+      radial-gradient(72% 56% at 50% 36%, rgba(232, 29, 37, 0.16) 0%, rgba(232, 29, 37, 0) 72%),
+      radial-gradient(120% 95% at 50% 8%, #2a2f41 0%, #151822 50%, #08090e 100%);
+  }
+  .stage-pearl::before,
+  .stage-slate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--stage-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--stage-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, black 18%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 45%, black 18%, transparent 78%);
+  }
 }
 
 @layer utilities {

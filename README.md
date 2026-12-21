@@ -53,8 +53,9 @@ npm run lint     # vérification TypeScript (tsc --noEmit)
 | `/services` | Détail des 5 domaines d’expertises (sommaire collant, galeries photo + rendus 3D) |
 | `/portfolio` | Scénarios & cas d’application (profils, enjeux, réponses) — sans fausses références clients |
 | `/contact` | Coordonnées réelles, formulaire e-mail / WhatsApp prérempli, carte Google Maps |
-| `/boutique/produits` | Catalogue filtrable par expertise (`?cat=`) et recherche (`?q=`) |
-| `/boutique/produits/:slug` | Fiche d’une famille de solutions (galerie, points clés, prestation, associés) |
+| `/boutique/produits` | Boutique : collections constructeurs, produits réels filtrables (`?type=`, `?collection=`, `?q=`) et familles de solutions (`?cat=`, `?q=`) |
+| `/boutique/collections/:id` | Collection constructeur (`fanvil-v-series`, `zycoo-coovox-t-series`) : gamme, points forts, comparatif, modules, applications, sources |
+| `/boutique/produits/:slug` | Fiche produit constructeur (galerie studio, chiffres clés, caractéristiques, comparatif de gamme, devis) ou fiche d’une famille de solutions |
 | `/boutique/certifications` | Repères qualité & normes cités au catalogue, justificatifs sur demande |
 
 Anciennes routes retirées, redirigées automatiquement : `/boutique` → `/boutique/produits`,
@@ -69,6 +70,17 @@ Tout le contenu éditorial est centralisé dans [`src/data/catalog.ts`](src/data
 - `EXPERTISES` — les 5 domaines, leurs groupes de prestations, tags, photos et rendus 3D ;
 - `APPROCHE`, `ATTOUTS`, `ENGAGEMENTS`, `METHODE`, `BRANDS` ;
 - `PRODUCTS` — 12 familles de solutions, `PROFILES` & `SCENARIOS` — cas d’application.
+
+La couche « produits réels » de la boutique vit dans des fichiers dédiés :
+
+- [`src/data/shop-types.ts`](src/data/shop-types.ts) — types `ShopProduct`, `Collection`, `SpecGroup`… ;
+- [`src/data/shop-fanvil.ts`](src/data/shop-fanvil.ts) — 6 téléphones IP Fanvil V Series (V60P, V61G, V64, V65, V66, V66 Pro) ;
+- [`src/data/shop-zycoo.ts`](src/data/shop-zycoo.ts) — 5 autocommutateurs IP Zycoo CooVox T-Series (T100, T100-S, T100-A4, T200, T600) ;
+- [`src/data/shop-collections.ts`](src/data/shop-collections.ts) — collections Fanvil V Series et Zycoo CooVox T-Series (comparatifs, modules, applications, notes) ;
+- [`src/data/shop.ts`](src/data/shop.ts) — agrégat `SHOP_PRODUCTS`, filtres, recherche et liens de devis.
+
+Chaque caractéristique provient des fiches techniques officielles des constructeurs (PDF Fanvil / ZYCOO V5) ;
+les liens vers les fiches PDF et pages sources sont affichés sur chaque fiche produit et collection.
 
 ### Règles de contenu
 
@@ -132,14 +144,26 @@ Les photographies sont utilisées à titre d’illustration sous la licence Pexe
 (<https://www.pexels.com/license/>). Si l’entreprise souhaite les remplacer par ses propres photos,
 il suffit de déposer les nouveaux fichiers sous le même nom dans `public/media/`.
 
+### Visuels produits constructeurs (Fanvil / ZYCOO)
+
+| Dossier | Contenu | Source |
+| --- | --- | --- |
+| `public/media/produits/fanvil/` | 24 rendus produit détourés (WebP) : V60P, V61G, V64, V65, V66, V66 Pro | Fiches techniques et pages officielles [Fanvil V Series](https://fanvil.com/products/p1/v%20series%20ip%20phone/index.html) |
+| `public/media/produits/zycoo/` | 16 visuels détourés (WebP) : T100, T100-S, T100-A4, T200, T600 (face / arrière), modules FXO-200, FXS-200, 1PRI, CooTeam, Operator Panel, gamme T-Series | [ZYCOO CooVox](https://www.zycoo.com/coovox/) et fiches techniques V5 |
+
+Les visuels sont présentés sur des scènes studio claires (« pearl », téléphones sombres) ou ardoise
+(« slate », PBX clairs). Marques et visuels appartiennent à leurs constructeurs respectifs.
+
 ## Structure du projet
 
 ```
 public/media/            logos, rendus 3D, vidéos, photos, catalogue PDF
+public/media/produits/   visuels détourés Fanvil et ZYCOO (WebP)
 src/
   App.tsx                routes, ScrollToTop (gère aussi les ancres #), CTA flottants
-  index.css              design system Tailwind v4 (tokens, utilitaires, animations)
-  data/catalog.ts        source unique de contenu
+  index.css              design system Tailwind v4 (tokens, utilitaires, scènes studio, animations)
+  data/catalog.ts        contenu du site (expertises, familles, contacts)
+  data/shop-*.ts         produits réels, collections, types et helpers boutique
   lib/motion.ts          constantes d’easing, viewport, slugify
   layouts/BoutiqueLayout.tsx
   components/
@@ -152,9 +176,16 @@ src/
     Marquee.tsx          bandeau défilant (pause au survol, désactivé en mouvement réduit)
     SpotlightCard.tsx    halo lumineux qui suit le curseur
     ProductCard.tsx      carte de famille de solutions
+    FamilyProductView.tsx fiche d’une famille de solutions
     CTASection.tsx       bandeau d’appel à l’action
+    shop/
+      Stage.tsx          scène studio « pearl » / « slate » des visuels produits
+      ShopProductCard.tsx carte produit constructeur
+      CollectionCard.tsx carte de collection (variantes défaut / compacte)
+      CompareTable.tsx   comparatif de gamme (défilement horizontal sur mobile)
+      ShopProductDetail.tsx fiche produit constructeur
   pages/                 Home, About, Services, Portfolio, Contact, Products,
-                         ProductDetail, Certifications
+                         ProductDetail, Collection, Certifications
 ```
 
 ## Accessibilité & performance

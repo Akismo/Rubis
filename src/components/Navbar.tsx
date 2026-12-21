@@ -25,7 +25,9 @@ const NAV_LINKS: NavLink[] = [
     name: 'Boutique',
     href: '/boutique/produits',
     dropdown: [
-      { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Familles de solutions' },
+      { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Produits constructeurs & familles de solutions' },
+      { name: 'Fanvil V Series', href: '/boutique/collections/fanvil-v-series', hint: 'Téléphones IP · 6 modèles' },
+      { name: 'Zycoo CooVox T-Series', href: '/boutique/collections/zycoo-coovox-t-series', hint: 'Autocommutateurs IP · 5 modèles' },
       { name: 'Certifications', href: '/boutique/certifications', hint: 'Normes & engagements' },
     ],
   },
