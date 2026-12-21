@@ -23,13 +23,10 @@ const NAV_LINKS: NavLink[] = [
   { name: 'Réalisations', href: '/portfolio' },
   {
     name: 'Boutique',
-    href: '/boutique',
+    href: '/boutique/produits',
     dropdown: [
-      { name: 'Accueil boutique', href: '/boutique', hint: 'Solutions & catalogue' },
       { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Familles de solutions' },
-      { name: 'Profil fournisseur', href: '/boutique/profil', hint: 'Rubis Entreprises IRT' },
       { name: 'Certifications', href: '/boutique/certifications', hint: 'Normes & engagements' },
-      { name: 'Avis clients', href: '/boutique/avis', hint: 'Retours authentiques' },
     ],
   },
   { name: 'Contact', href: '/contact' },

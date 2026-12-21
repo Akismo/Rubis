@@ -53,12 +53,12 @@ npm run lint     # vérification TypeScript (tsc --noEmit)
 | `/services` | Détail des 5 domaines d’expertises (sommaire collant, galeries photo + rendus 3D) |
 | `/portfolio` | Scénarios & cas d’application (profils, enjeux, réponses) — sans fausses références clients |
 | `/contact` | Coordonnées réelles, formulaire e-mail / WhatsApp prérempli, carte Google Maps |
-| `/boutique` | Accueil boutique : repères, catégories, sélection du catalogue, accompagnement |
 | `/boutique/produits` | Catalogue filtrable par expertise (`?cat=`) et recherche (`?q=`) |
 | `/boutique/produits/:slug` | Fiche d’une famille de solutions (galerie, points clés, prestation, associés) |
-| `/boutique/profil` | Profil fournisseur (identité, approche, engagements, marques) |
 | `/boutique/certifications` | Repères qualité & normes cités au catalogue, justificatifs sur demande |
-| `/boutique/avis` | Page transparente : aucun avis inventé, canal pour partager un retour |
+
+Anciennes routes retirées, redirigées automatiquement : `/boutique` → `/boutique/produits`,
+`/boutique/profil` → `/about`, `/boutique/avis` → `/contact`.
 
 ## Contenu : une seule source de vérité
 
@@ -77,7 +77,6 @@ Tout le contenu éditorial est centralisé dans [`src/data/catalog.ts`](src/data
 - Les visuels **« Visuel d’illustration »** sont soit des photographies d’illustration (Pexels),
   soit des rendus 3D réalisés pour Rubis Entreprises IRT ; ils ne représentent pas des chantiers
   réalisés par l’entreprise.
-- `/boutique/avis` n’affiche aucun avis ni note tant qu’aucun retour vérifiable n’est disponible.
 - `/boutique/certifications` ne liste que les éléments cités au catalogue (techniciens certifiés,
   EN 50173, OTDR, WPA2/WPA3, constructeurs partenaires…) et renvoie vers un contact pour les
   justificatifs.
@@ -92,7 +91,7 @@ Tous les fichiers sont servis localement depuis `public/media/` (aucune dépenda
 
 | Fichier | Usage |
 | --- | --- |
-| `logo-rubis-light.png` | Logo pour fonds sombres (navbar, footer, profil) |
+| `logo-rubis-light.png` | Logo pour fonds sombres (navbar, footer) |
 | `logo-rubis-red.png` | Logo pour fonds clairs |
 | `logo-mark.png` | Monogramme « R », favicon |
 | `logo-gem.png` | Gemme seule |
@@ -154,8 +153,8 @@ src/
     SpotlightCard.tsx    halo lumineux qui suit le curseur
     ProductCard.tsx      carte de famille de solutions
     CTASection.tsx       bandeau d’appel à l’action
-  pages/                 Home, About, Services, Portfolio, Contact, Shop, Products,
-                         ProductDetail, SupplierProfile, Reviews
+  pages/                 Home, About, Services, Portfolio, Contact, Products,
+                         ProductDetail, Certifications
 ```
 
 ## Accessibilité & performance

@@ -70,10 +70,6 @@ export default function ProductDetailPage() {
       {/* Fil d'Ariane */}
       <div className="border-b border-white/[0.07] bg-carbon/60">
         <div className="container-x flex items-center gap-2 py-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
-          <Link to="/boutique" className="transition-colors hover:text-ivory">
-            Boutique
-          </Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
           <Link to="/boutique/produits" className="transition-colors hover:text-ivory">
             Catalogue
           </Link>

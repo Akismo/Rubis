@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { MessageSquare, Phone } from 'lucide-react';
 
@@ -14,11 +14,9 @@ import AboutPage from './pages/About';
 import ServicesPage from './pages/Services';
 import PortfolioPage from './pages/Portfolio';
 import ContactPage from './pages/Contact';
-import ShopPage from './pages/Shop';
 import ProductsPage from './pages/Products';
 import ProductDetailPage from './pages/ProductDetail';
-import SupplierProfile from './pages/SupplierProfile';
-import ReviewsPage from './pages/Reviews';
+import CertificationsPage from './pages/Certifications';
 import BoutiqueLayout from './layouts/BoutiqueLayout';
 
 const FloatingCTAs = () => {
@@ -75,11 +73,8 @@ const PAGE_TITLES: Record<string, string> = {
   '/services': 'Nos expertises — Rubis Entreprises IRT',
   '/portfolio': 'Réalisations & scénarios — Rubis Entreprises IRT',
   '/contact': 'Contact — Rubis Entreprises IRT',
-  '/boutique': 'Boutique — Rubis Entreprises IRT',
   '/boutique/produits': 'Catalogue produits — Rubis Entreprises IRT',
-  '/boutique/profil': 'Profil fournisseur — Rubis Entreprises IRT',
   '/boutique/certifications': 'Certifications & normes — Rubis Entreprises IRT',
-  '/boutique/avis': 'Avis clients — Rubis Entreprises IRT',
 };
 
 const ScrollToTop = () => {
@@ -130,12 +125,13 @@ export default function App() {
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/boutique" element={<BoutiqueLayout><ShopPage /></BoutiqueLayout>} />
+            <Route path="/boutique" element={<Navigate to="/boutique/produits" replace />} />
             <Route path="/boutique/produits" element={<BoutiqueLayout><ProductsPage /></BoutiqueLayout>} />
             <Route path="/boutique/produits/:slug" element={<BoutiqueLayout><ProductDetailPage /></BoutiqueLayout>} />
-            <Route path="/boutique/profil" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
-            <Route path="/boutique/certifications" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
-            <Route path="/boutique/avis" element={<BoutiqueLayout><ReviewsPage /></BoutiqueLayout>} />
+            <Route path="/boutique/certifications" element={<BoutiqueLayout><CertificationsPage /></BoutiqueLayout>} />
+            {/* Anciennes pages retirées : redirections vers les pages équivalentes */}
+            <Route path="/boutique/profil" element={<Navigate to="/about" replace />} />
+            <Route path="/boutique/avis" element={<Navigate to="/contact" replace />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </div>

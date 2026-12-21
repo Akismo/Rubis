@@ -7,7 +7,7 @@ const NAVIGATION = [
   { name: 'À propos', href: '/about' },
   { name: 'Expertises', href: '/services' },
   { name: 'Réalisations', href: '/portfolio' },
-  { name: 'Boutique', href: '/boutique' },
+  { name: 'Boutique', href: '/boutique/produits' },
   { name: 'Contact', href: '/contact' },
 ];
 

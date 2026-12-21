@@ -5,11 +5,8 @@ import { ArrowUpRight, FileText, Search } from 'lucide-react';
 import { CONTACT } from '../data/catalog';
 
 const LINKS = [
-  { name: 'Accueil boutique', href: '/boutique' },
-  { name: 'Catalogue', href: '/boutique/produits' },
-  { name: 'Profil fournisseur', href: '/boutique/profil' },
+  { name: 'Catalogue produits', href: '/boutique/produits' },
   { name: 'Certifications', href: '/boutique/certifications' },
-  { name: 'Avis clients', href: '/boutique/avis' },
 ];
 
 /** Sous-navigation de la boutique : onglets, recherche et accès au catalogue PDF. */
@@ -23,10 +20,8 @@ export default function BoutiqueNavbar() {
     setQuery(params.get('q') ?? '');
   }, [params, location.pathname]);
 
-  const isActive = (href: string) => {
-    if (href === '/boutique') return location.pathname === '/boutique';
-    return location.pathname === href || location.pathname.startsWith(`${href}/`);
-  };
+  const isActive = (href: string) =>
+    location.pathname === href || location.pathname.startsWith(`${href}/`);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
