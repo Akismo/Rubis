@@ -1,289 +1,206 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { 
-  Network, Zap, Phone, Video, Shield, Layout, Smartphone, Cloud, 
-  Search, Cpu, CheckCircle2, ArrowRight, BarChart3, Users, Rocket,
-  ShieldCheck, ZapOff, Globe, MessageSquare, ChevronRight
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { CONTACT, EXPERTISES, PRODUCTS } from '../data/catalog';
+import CTASection from '../components/CTASection';
+import PageHero from '../components/PageHero';
+import Reveal from '../components/Reveal';
 
-const SERVICES_DETAIL = [
-  {
-    title: 'Infrastructures Réseau',
-    description: 'Bâtissez le socle de votre performance numérique avec des réseaux agiles, scalables et ultra-sécurisés.',
-    icon: <Network className="w-10 h-10" />,
-    features: ['Audit de performance', 'Câblage structuré', 'WiFi Haute Densité', 'Switching & Routing'],
-    benefit: 'Garantissez une connectivité sans faille pour vos collaborateurs.'
-  },
-  {
-    title: 'Énergie Intelligente',
-    description: 'Optimisez votre consommation énergétique grâce à des solutions de monitoring et de gestion intelligente.',
-    icon: <Zap className="w-10 h-10" />,
-    features: ['Monitoring temps réel', 'Solutions solaires', 'Onduleurs intelligents', 'Audit énergétique'],
-    benefit: 'Réduisez vos coûts opérationnels de manière significative.'
-  },
-  {
-    title: 'Téléphonie IP & Communications',
-    description: 'Unifiez vos communications pour une collaboration fluide, quel que soit l\'endroit où se trouvent vos équipes.',
-    icon: <Phone className="w-10 h-10" />,
-    features: ['Standard IP-PBX', 'Communications unifiées', 'Softphones mobiles', 'Intégration CRM'],
-    benefit: 'Améliorez la réactivité de votre service client.'
-  },
-  {
-    title: 'Solutions de Vidéoconférence',
-    description: 'Transformez vos réunions en expériences immersives avec des systèmes audio et vidéo de classe mondiale.',
-    icon: <Video className="w-10 h-10" />,
-    features: ['Salles Microsoft Teams/Zoom', 'Écrans interactifs', 'Audio haute fidélité', 'Installation clé en main'],
-    benefit: 'Réduisez vos frais de déplacement et boostez la collaboration.'
-  },
-  {
-    title: 'Sécurité & Surveillance',
-    description: 'Protégez vos actifs physiques et numériques avec des systèmes de surveillance intelligents et proactifs.',
-    icon: <Shield className="w-10 h-10" />,
-    features: ['Vidéosurveillance IP', 'Contrôle d\'accès bio', 'Détection intrusion', 'Analyse vidéo IA'],
-    benefit: 'Dormez sur vos deux oreilles avec une protection 24/7.'
-  },
-  {
-    title: 'Web Design & Identité',
-    description: 'Créez une présence digitale qui reflète l\'excellence de votre marque et convertit vos visiteurs.',
-    icon: <Layout className="w-10 h-10" />,
-    features: ['Design UI/UX Premium', 'Branding stratégique', 'Sites vitrines & E-commerce', 'Optimisation SEO'],
-    benefit: 'Renforcez votre crédibilité et votre image de marque.'
-  },
-  {
-    title: 'Applications Web & Mobile',
-    description: 'Développez des outils métiers sur mesure pour automatiser vos processus et engager vos utilisateurs.',
-    icon: <Smartphone className="w-10 h-10" />,
-    features: ['Apps iOS & Android', 'Plateformes SaaS', 'Progressive Web Apps', 'Maintenance évolutive'],
-    benefit: 'Gagnez en productivité grâce à des outils adaptés.'
-  },
-  {
-    title: 'Solutions Cloud',
-    description: 'Migrez vers le futur avec des infrastructures cloud flexibles, sécurisées et hautement disponibles.',
-    icon: <Cloud className="w-10 h-10" />,
-    features: ['Migration Cloud', 'Sauvegarde & DR', 'Cloud Hybride', 'Gestion Azure/AWS/GCP'],
-    benefit: 'Accédez à vos données partout, tout le temps, en sécurité.'
-  },
-  {
-    title: 'Accompagnement Stratégique',
-    description: 'Bénéficiez d\'un conseil d\'expert pour aligner votre technologie sur vos objectifs business.',
-    icon: <Rocket className="w-10 h-10" />,
-    features: ['Schéma Directeur IT', 'Conseil en Innovation', 'Gestion de projet', 'Formation équipes'],
-    benefit: 'Prenez les meilleures décisions technologiques pour votre futur.'
-  }
-];
-
-const METHODOLOGY = [
-  { step: '01', title: 'Audit & Analyse', desc: 'Nous plongeons dans votre environnement actuel pour identifier les opportunités d\'optimisation.' },
-  { step: '02', title: 'Conception & Architecture', desc: 'Nos experts dessinent une solution sur mesure, alignée sur vos objectifs de performance.' },
-  { step: '03', title: 'Déploiement', desc: 'Une mise en œuvre rigoureuse, minimisant les interruptions et garantissant la qualité.' },
-  { step: '04', title: 'Support & Optimisation', desc: 'Un accompagnement continu pour faire évoluer vos solutions avec votre croissance.' }
-];
-
-const ServicesPage = () => {
+export default function ServicesPage() {
   return (
-    <div className="pt-20 bg-white">
-      {/* 1. Hero Section - Matching About Page Style */}
-      <section className="relative py-40 bg-taupe-grey overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(232,29,37,0.15),transparent)]" />
-          <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+    <>
+      <PageHero
+        index="02"
+        kicker="Nos expertises"
+        title={
+          <>
+            Cinq domaines. <span className="text-ruby-gradient">Une chaîne complète.</span>
+          </>
+        }
+        text="De l’équipement des équipes à l’interconnexion des sites, en passant par la téléphonie et l’audiovisuel : chaque expertise peut être mobilisée seule ou combinée avec les autres."
+      >
+        <div className="flex flex-wrap gap-3.5">
+          <Link to="/contact" className="btn-primary group">
+            Discuter de votre projet
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
+          <a href={CONTACT.catalogue} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            Feuilleter le catalogue
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl"
-            >
-              <span className="inline-block px-6 py-2 bg-racing-red text-white text-[10px] font-bold uppercase tracking-[0.4em] mb-10 rounded-full">
-                Expertise Technologique
-              </span>
-              <h1 className="text-3xl md:text-4xl font-display font-extrabold text-white leading-tight mb-12 uppercase">
-                L'excellence <span className="text-racing-red">technologique</span> <br />
-                au service de votre performance.
-              </h1>
-              <p className="text-xl md:text-2xl text-white/50 max-w-2xl leading-relaxed mb-16 font-medium">
-                Nous transformons la complexité en levier de croissance. Audit, architecture et déploiement de solutions critiques pour votre organisation.
-              </p>
-              <div className="flex flex-wrap gap-6">
-                <a href="/contact" className="px-12 py-6 bg-racing-red text-white text-[10px] font-bold rounded-full uppercase tracking-widest hover:bg-racing-red/90 transition-all shadow-2xl shadow-racing-red/20 group">
-                  Démarrer un projet
-                </a>
-                <div className="flex items-center gap-4 px-8 py-6 bg-white/5 border border-white/10 rounded-full text-white/70 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm">
-                  <div className="w-2 h-2 bg-racing-red rounded-full animate-pulse" />
-                  Solutions Sur Mesure
-                </div>
-              </div>
-            </motion.div>
+      </PageHero>
 
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="relative hidden lg:block"
+      {/* Sommaire collant */}
+      <nav aria-label="Sommaire des expertises" className="sticky top-16 z-30 border-b border-white/[0.07] bg-night/90 backdrop-blur-xl md:top-[72px]">
+        <div className="container-x no-scrollbar flex items-center gap-1 overflow-x-auto py-3">
+          {EXPERTISES.map((expertise) => (
+            <Link
+              key={expertise.id}
+              to={`/services#${expertise.id}`}
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.13em] text-mist transition-colors duration-300 hover:bg-white/[0.06] hover:text-ivory"
             >
-              <div className="relative z-10 rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800" 
-                  alt="Tech Infrastructure" 
-                  className="w-full h-[500px] object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              {/* Floating Logo */}
-              <motion.div 
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -bottom-12 -left-12 w-32 h-32 bg-white rounded-[2rem] flex items-center justify-center shadow-2xl z-20"
-              >
-                <div className="w-16 h-16 bg-taupe-grey rounded-2xl flex items-center justify-center shadow-xl">
-                  <div className="w-6 h-6 bg-white rotate-45" />
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Grille Services - Technical Dashboard Style */}
-      <section className="border-t border-dust-grey">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES_DETAIL.map((service, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05 }}
-              className="group p-12 md:p-16 border-b border-r border-dust-grey hover:bg-taupe-grey transition-all duration-700 relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
-                <span className="font-mono text-6xl font-bold text-taupe-grey group-hover:text-white">0{idx + 1}</span>
-              </div>
-              
-              <div className="w-14 h-14 bg-soft-blush text-racing-red rounded-xl flex items-center justify-center mb-12 group-hover:bg-racing-red group-hover:text-white transition-all duration-500 shadow-sm">
-                {service.icon}
-              </div>
-              
-              <h4 className="text-2xl md:text-3xl font-display font-bold text-taupe-grey mb-8 group-hover:text-white transition-colors uppercase leading-tight">
-                {service.title}
-              </h4>
-              
-              <p className="text-base text-taupe-grey/60 mb-10 leading-relaxed font-medium group-hover:text-white/60 transition-colors">
-                {service.description}
-              </p>
-              
-              <ul className="space-y-4 mb-12">
-                {service.features.map((feature, fIdx) => (
-                  <li key={fIdx} className="flex items-center gap-3 text-xs font-bold text-taupe-grey/40 group-hover:text-white/40 uppercase tracking-widest transition-colors">
-                    <div className="w-1.5 h-1.5 bg-racing-red rounded-full" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-8 border-t border-dust-grey/50 group-hover:border-white/10">
-                <p className="text-[10px] font-bold text-racing-red uppercase tracking-[0.3em]">{service.benefit}</p>
-              </div>
-            </motion.div>
+              <span className="text-ruby">{expertise.index}</span>
+              {expertise.title}
+            </Link>
           ))}
         </div>
-      </section>
+      </nav>
 
-      {/* 3. Méthodologie - Refined Style */}
-      <section className="py-32 bg-soft-blush border-y border-dust-grey">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
-            <div className="max-w-2xl">
-              <h2 className="text-xs font-bold text-racing-red uppercase tracking-[0.4em] mb-8">Notre Processus</h2>
-              <h3 className="text-4xl md:text-5xl font-display font-extrabold text-taupe-grey uppercase leading-[1]">
-                De la vision à la <span className="text-racing-red">réalité</span>.
-              </h3>
-            </div>
-            <p className="text-taupe-grey/50 font-medium text-sm max-w-xs">
-              Une approche rigoureuse en 4 étapes pour garantir l'excellence opérationnelle.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {METHODOLOGY.map((m, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white p-10 md:p-12 rounded-[2.5rem] border border-dust-grey hover:border-racing-red transition-all group shadow-sm hover:shadow-2xl"
-              >
-                <div className="text-5xl font-display font-extrabold text-racing-red/10 mb-8 group-hover:text-racing-red/20 transition-colors">{m.step}</div>
-                <h4 className="text-xl font-display font-bold text-taupe-grey mb-6 uppercase">{m.title}</h4>
-                <p className="text-taupe-grey/60 text-sm leading-relaxed font-medium">{m.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {EXPERTISES.map((expertise, index) => {
+        const reversed = index % 2 === 1;
+        const related = PRODUCTS.filter((p) => p.expertise === expertise.id);
 
-      {/* 4. CTA Final */}
-      <section className="py-32 bg-taupe-grey relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(232,29,37,0.15),transparent)]" />
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto"
+        return (
+          <section
+            key={expertise.id}
+            id={expertise.id}
+            className={`relative overflow-hidden py-20 sm:py-24 lg:py-28 ${
+              reversed ? 'border-y border-white/[0.07] bg-carbon' : ''
+            }`}
           >
-            <h2 className="text-xs font-bold text-racing-red uppercase tracking-[0.4em] mb-10">Une question ?</h2>
-            <h3 className="text-3xl md:text-5xl font-display font-extrabold text-white uppercase leading-tight mb-12">
-              Parlons de votre projet <span className="text-racing-red">technologique</span>.
-            </h3>
-            <p className="text-xl md:text-2xl text-white/50 mb-16 font-medium max-w-2xl mx-auto">
-              Prêt à passer à la vitesse supérieure ? Nos experts sont là pour vous accompagner.
-            </p>
-            <div className="flex justify-center">
-              <a href="/contact" className="px-12 py-6 bg-racing-red text-white font-bold rounded-full hover:bg-racing-red/90 transition-all shadow-2xl shadow-racing-red/30 uppercase tracking-widest text-xs">
-                Nous contacter
-              </a>
+            {reversed && <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0 opacity-35" />}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute h-[440px] w-[440px] rounded-full bg-ruby/[0.09] blur-[150px] ${
+                reversed ? '-left-32 top-10' : '-right-32 bottom-0'
+              }`}
+            />
+
+            <div className="container-x relative">
+              {/* En-tête de l'expertise */}
+              <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-16">
+                <Reveal>
+                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+                    <span className="text-ruby">{expertise.index}</span>
+                    <span className="h-px w-8 bg-white/20" aria-hidden="true" />
+                    <span>Domaine d’expertise</span>
+                  </div>
+                  <h2 className="mt-4 font-display text-[2.1rem] font-bold leading-[1] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
+                    {expertise.title}
+                  </h2>
+                </Reveal>
+                <Reveal delay={0.08}>
+                  <p className="text-[15px] leading-relaxed text-mist sm:text-base">{expertise.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {expertise.tags.map((tag) => (
+                      <span key={tag} className="chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
+
+              {/* Visuel + prestations */}
+              <div className="mt-12 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+                <Reveal className={reversed ? 'lg:order-2' : ''}>
+                  <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-night">
+                    <div className="relative aspect-[16/11] overflow-hidden">
+                      <img
+                        src={expertise.image}
+                        alt={expertise.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent" />
+                      <span className="text-outline absolute right-5 top-3 select-none font-display text-[5.5rem] font-bold leading-none opacity-70">
+                        {expertise.index}
+                      </span>
+                      <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-night/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/85 backdrop-blur-md">
+                        <span className="h-1.5 w-1.5 rounded-full bg-ruby" aria-hidden="true" />
+                        {expertise.short}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Galerie : photos réelles + rendu 3D */}
+                  <div className="mt-4 grid grid-cols-3 gap-3">
+                    {expertise.gallery.slice(0, 3).map((shot) => (
+                      <figure
+                        key={shot.src + shot.label}
+                        className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-night"
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="h-full w-full object-cover opacity-85 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 to-transparent" />
+                        <figcaption className="absolute bottom-2 left-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ivory/85">
+                          {shot.label}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </Reveal>
+
+                <div className={`grid content-start gap-4 ${reversed ? 'lg:order-1' : ''}`}>
+                  {expertise.groups.map((group, groupIndex) => (
+                    <Reveal key={group.title} delay={groupIndex * 0.07}>
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors duration-500 hover:border-ruby/35 sm:p-7">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">
+                            {expertise.index}.{groupIndex + 1} — {group.kicker}
+                          </span>
+                        </div>
+                        <h3 className="mt-2.5 font-display text-xl font-bold tracking-[-0.015em] sm:text-2xl">
+                          {group.title}
+                        </h3>
+                        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                          {group.items.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-ivory/80">
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ruby" aria-hidden="true" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </Reveal>
+                  ))}
+
+                  <Reveal delay={0.1} className="mt-2 flex flex-wrap items-center gap-4">
+                    <Link to={`/boutique/produits?cat=${expertise.id}`} className="btn-outline group !px-5 !py-3 !text-[11px]">
+                      {related.length} {related.length > 1 ? 'solutions' : 'solution'} au catalogue
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to="/contact"
+                      className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist underline-offset-4 transition-colors hover:text-ivory hover:underline"
+                    >
+                      Demander un devis
+                    </Link>
+                  </Reveal>
+                </div>
+              </div>
             </div>
-          </motion.div>
+          </section>
+        );
+      })}
+
+      {/* Enchaînement */}
+      <section className="py-20 sm:py-24">
+        <div className="container-x">
+          <Reveal className="rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-7 sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <div className="eyebrow-dot">
+                  <span>Et concrètement ?</span>
+                </div>
+                <h2 className="mt-4 max-w-2xl font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
+                  Découvrez comment ces expertises se combinent dans nos scénarios d’application.
+                </h2>
+              </div>
+              <Link to="/portfolio" className="btn-light group w-fit">
+                Voir les scénarios
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* JSON-LD Services Schema */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "serviceType": "Transformation Digitale & IT Services",
-          "provider": {
-            "@type": "Organization",
-            "name": "Rubis Entreprises",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Abidjan",
-              "addressCountry": "CI"
-            }
-          },
-          "areaServed": "CI",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Services Technologiques",
-            "itemListElement": SERVICES_DETAIL.map(s => ({
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": s.title,
-                "description": s.description
-              }
-            }))
-          }
-        })}
-      </script>
-    </div>
+      <CTASection />
+    </>
   );
-};
-
-export default ServicesPage;
+}

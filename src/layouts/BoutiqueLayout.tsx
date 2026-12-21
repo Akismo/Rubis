@@ -1,19 +1,19 @@
-import React from 'react';
+import type { ReactNode } from 'react';
 import BoutiqueNavbar from '../components/BoutiqueNavbar';
 
 interface BoutiqueLayoutProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-const BoutiqueLayout: React.FC<BoutiqueLayoutProps> = ({ children }) => {
+/**
+ * Gabarit des pages boutique : la navbar principale est fixes en haut (64 px / 72 px en desktop),
+ * la sous-navigation boutique reste collée juste en dessous.
+ */
+export default function BoutiqueLayout({ children }: BoutiqueLayoutProps) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="min-h-screen pt-16 md:pt-[72px]">
       <BoutiqueNavbar />
-      <main className="flex-grow">
-        {children}
-      </main>
+      <main>{children}</main>
     </div>
   );
-};
-
-export default BoutiqueLayout;
+}
