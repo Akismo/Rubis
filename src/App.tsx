@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import { MessageSquare, Phone, Play, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { MessageSquare, Phone } from 'lucide-react';
 
 // Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import { CONTACT } from './data/catalog';
 
 // Pages
 import HomePage from './pages/Home';
@@ -17,71 +18,96 @@ import ShopPage from './pages/Shop';
 import ProductsPage from './pages/Products';
 import ProductDetailPage from './pages/ProductDetail';
 import SupplierProfile from './pages/SupplierProfile';
+import ReviewsPage from './pages/Reviews';
 import BoutiqueLayout from './layouts/BoutiqueLayout';
 
 const FloatingCTAs = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 520);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <div className="fixed bottom-8 right-8 z-[100] flex flex-col gap-4">
-      <motion.a 
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        href="https://wa.me/2250566982608" 
-        className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl"
-      >
-        <MessageSquare className="w-6 h-6" />
-      </motion.a>
-      <motion.a 
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        href="tel:+2252722348882" 
-        className="w-14 h-14 bg-racing-red text-white rounded-full flex items-center justify-center shadow-2xl shadow-racing-red/30"
-      >
-        <Phone className="w-6 h-6" />
-      </motion.a>
-    </div>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 0, y: 16, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.9 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 sm:bottom-7 sm:right-7"
+        >
+          <a
+            href={CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Discuter avec Rubis Entreprises IRT sur WhatsApp"
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-carbon/90 text-[#3ddc84] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#3ddc84]/60 sm:h-13 sm:w-13"
+          >
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
+            <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full border border-white/10 bg-carbon/95 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block">
+              WhatsApp
+            </span>
+          </a>
+          <a
+            href={CONTACT.phoneStandardHref}
+            aria-label={`Appeler le standard ${CONTACT.phoneStandard}`}
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-ruby/50 bg-ruby text-white shadow-[0_16px_40px_-10px_rgba(232,29,37,0.9)] transition-all duration-300 hover:scale-105 hover:bg-ruby-bright sm:h-13 sm:w-13"
+          >
+            <Phone className="h-5 w-5" aria-hidden="true" />
+            <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full border border-white/10 bg-carbon/95 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:block">
+              {CONTACT.phoneStandard}
+            </span>
+          </a>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
-const VideoPopup = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 10000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!isVisible) return null;
-
-  return (
-    <motion.div 
-      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      className="fixed bottom-28 right-8 z-[100] w-80 bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-dust-grey"
-    >
-      <button className="absolute top-4 right-4 z-10 bg-taupe-grey/50 text-white rounded-full p-1.5 hover:bg-racing-red transition-colors" onClick={() => setIsVisible(false)}>
-        <X className="w-4 h-4" />
-      </button>
-      <div className="relative aspect-video bg-taupe-grey flex items-center justify-center group cursor-pointer">
-        <img src="https://picsum.photos/seed/vid/400/225" alt="Video Preview" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-14 h-14 bg-racing-red rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl">
-            <Play className="text-white fill-current w-6 h-6 ml-1" />
-          </div>
-        </div>
-      </div>
-      <div className="p-6">
-        <h5 className="font-display font-bold text-sm text-taupe-grey mb-2 uppercase tracking-tight">Découvrez notre vision</h5>
-        <p className="text-[10px] text-taupe-grey/50 font-medium uppercase tracking-widest leading-relaxed">Regardez comment nous transformons l'avenir technologique de la Côte d'Ivoire.</p>
-      </div>
-    </motion.div>
-  );
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Rubis Entreprises IRT — Solutions technologiques & communication unifiée',
+  '/about': 'À propos — Rubis Entreprises IRT',
+  '/services': 'Nos expertises — Rubis Entreprises IRT',
+  '/portfolio': 'Réalisations & scénarios — Rubis Entreprises IRT',
+  '/contact': 'Contact — Rubis Entreprises IRT',
+  '/boutique': 'Boutique — Rubis Entreprises IRT',
+  '/boutique/produits': 'Catalogue produits — Rubis Entreprises IRT',
+  '/boutique/profil': 'Profil fournisseur — Rubis Entreprises IRT',
+  '/boutique/certifications': 'Certifications & normes — Rubis Entreprises IRT',
+  '/boutique/avis': 'Avis clients — Rubis Entreprises IRT',
 };
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const title =
+      PAGE_TITLES[pathname] ??
+      (pathname.startsWith('/boutique/produits/')
+        ? 'Fiche solution — Rubis Entreprises IRT'
+        : 'Rubis Entreprises IRT — Solutions technologiques & communication unifiée');
+    document.title = title;
   }, [pathname]);
+
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const timer = window.setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
   return null;
 };
 
@@ -89,24 +115,32 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="relative">
+      <div className="relative flex min-h-screen flex-col bg-night">
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ruby focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Aller au contenu
+        </a>
         <Navbar />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/boutique" element={<BoutiqueLayout><ShopPage /></BoutiqueLayout>} />
-          <Route path="/boutique/produits" element={<BoutiqueLayout><ProductsPage /></BoutiqueLayout>} />
-          <Route path="/boutique/produits/:slug" element={<BoutiqueLayout><ProductDetailPage /></BoutiqueLayout>} />
-          <Route path="/boutique/profil" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
-          <Route path="/boutique/certifications" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
-          <Route path="/boutique/avis" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
-        </Routes>
+        <div id="contenu" className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/boutique" element={<BoutiqueLayout><ShopPage /></BoutiqueLayout>} />
+            <Route path="/boutique/produits" element={<BoutiqueLayout><ProductsPage /></BoutiqueLayout>} />
+            <Route path="/boutique/produits/:slug" element={<BoutiqueLayout><ProductDetailPage /></BoutiqueLayout>} />
+            <Route path="/boutique/profil" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
+            <Route path="/boutique/certifications" element={<BoutiqueLayout><SupplierProfile /></BoutiqueLayout>} />
+            <Route path="/boutique/avis" element={<BoutiqueLayout><ReviewsPage /></BoutiqueLayout>} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </div>
         <Footer />
         <FloatingCTAs />
-        <VideoPopup />
       </div>
     </Router>
   );

@@ -1,61 +1,101 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Search } from 'lucide-react';
+import { ArrowUpRight, FileText, Search } from 'lucide-react';
+import { CONTACT } from '../data/catalog';
 
-const BoutiqueNavbar = () => {
+const LINKS = [
+  { name: 'Accueil boutique', href: '/boutique' },
+  { name: 'Catalogue', href: '/boutique/produits' },
+  { name: 'Profil fournisseur', href: '/boutique/profil' },
+  { name: 'Certifications', href: '/boutique/certifications' },
+  { name: 'Avis clients', href: '/boutique/avis' },
+];
+
+/** Sous-navigation de la boutique : onglets, recherche et accès au catalogue PDF. */
+export default function BoutiqueNavbar() {
   const location = useLocation();
-  const [searchQuery, setSearchQuery] = React.useState('');
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
 
-  const links = [
-    { name: 'Accueil Boutique', href: '/boutique' },
-    { name: 'Produits', href: '/boutique/produits' },
-    { name: 'Profil entreprise', href: '/boutique/profil' },
-  ];
+  useEffect(() => {
+    setQuery(params.get('q') ?? '');
+  }, [params, location.pathname]);
 
   const isActive = (href: string) => {
     if (href === '/boutique') return location.pathname === '/boutique';
-    return location.pathname.startsWith(href);
+    return location.pathname === href || location.pathname.startsWith(`${href}/`);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    navigate(trimmed ? `/boutique/produits?q=${encodeURIComponent(trimmed)}` : '/boutique/produits');
   };
 
   return (
-    <nav className="bg-white sticky top-16 md:top-20 z-40 border-b border-dust-grey shadow-2xl overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4 py-4 md:py-6">
-        <div className="flex items-center gap-8 md:gap-12 overflow-x-auto w-full md:w-auto no-scrollbar pb-1 md:pb-0 relative">
-          {links.map((link) => {
+    <nav
+      aria-label="Navigation de la boutique"
+      className="sticky top-16 z-40 border-b border-white/[0.07] bg-night/90 backdrop-blur-xl md:top-[72px]"
+    >
+      <div className="container-x flex flex-col gap-3 py-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <div className="no-scrollbar -mx-1 flex items-center gap-1 overflow-x-auto px-1">
+          {LINKS.map((link) => {
             const active = isActive(link.href);
             return (
-              <Link 
-                key={link.name}
-                to={link.href} 
-                className={`relative text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap transition-colors py-2 ${active ? 'text-racing-red' : 'text-taupe-grey/40 hover:text-racing-red'}`}
+              <Link
+                key={link.href}
+                to={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  active ? 'text-ivory' : 'text-mist hover:text-ivory'
+                }`}
               >
-                {link.name}
                 {active && (
-                  <motion.div 
-                    layoutId="activeTab"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-racing-red rounded-full"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  <motion.span
+                    layoutId="boutique-tab"
+                    className="absolute inset-0 rounded-full border border-ruby/45 bg-ruby/15"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
+                <span className="relative">{link.name}</span>
               </Link>
             );
           })}
         </div>
-        
-        <div className="relative w-full md:w-72 lg:w-96">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-taupe-grey/30" />
-          <input 
-            type="text" 
-            placeholder="RECHERCHER DANS LA BOUTIQUE..." 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-14 pr-8 py-3 bg-soft-blush rounded-full border border-dust-grey focus:border-racing-red outline-none text-xs font-bold uppercase tracking-widest transition-all"
-          />
+
+        <div className="flex items-center gap-2.5">
+          <form onSubmit={handleSubmit} role="search" className="relative min-w-0 flex-1 lg:w-72 lg:flex-none">
+            <label htmlFor="boutique-search" className="sr-only">
+              Rechercher dans le catalogue
+            </label>
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist/70"
+              aria-hidden="true"
+            />
+            <input
+              id="boutique-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Rechercher une solution…"
+              className="h-10 w-full rounded-full border border-white/12 bg-white/[0.04] pl-10 pr-4 text-[13px] text-ivory outline-none transition-colors placeholder:text-mist/50 focus:border-ruby/70 focus:bg-white/[0.07]"
+            />
+          </form>
+
+          <a
+            href={CONTACT.catalogue}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ivory/80 transition-colors hover:border-ruby/50 hover:text-ivory sm:inline-flex"
+          >
+            <FileText className="h-3.5 w-3.5 text-ruby" aria-hidden="true" />
+            Catalogue PDF
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </nav>
   );
-};
-
-export default BoutiqueNavbar;
+}

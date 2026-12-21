@@ -1,185 +1,298 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { ArrowUpRight, ChevronDown, Menu, MessageSquare, Phone, X } from 'lucide-react';
+import { CONTACT, MEDIA } from '../data/catalog';
 
-const Navbar = () => {
+interface NavChild {
+  name: string;
+  href: string;
+  hint: string;
+}
+
+interface NavLink {
+  name: string;
+  href: string;
+  dropdown?: NavChild[];
+}
+
+const NAV_LINKS: NavLink[] = [
+  { name: 'Accueil', href: '/' },
+  { name: 'À propos', href: '/about' },
+  { name: 'Expertises', href: '/services' },
+  { name: 'Réalisations', href: '/portfolio' },
+  {
+    name: 'Boutique',
+    href: '/boutique',
+    dropdown: [
+      { name: 'Accueil boutique', href: '/boutique', hint: 'Solutions & catalogue' },
+      { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Familles de solutions' },
+      { name: 'Profil fournisseur', href: '/boutique/profil', hint: 'Rubis Entreprises IRT' },
+      { name: 'Certifications', href: '/boutique/certifications', hint: 'Normes & engagements' },
+      { name: 'Avis clients', href: '/boutique/avis', hint: 'Retours authentiques' },
+    ],
+  },
+  { name: 'Contact', href: '/contact' },
+];
+
+const isLinkActive = (pathname: string, href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isBoutiqueOpen, setIsBoutiqueOpen] = useState(false);
   const location = useLocation();
+  const isBoutique = location.pathname.startsWith('/boutique');
+  const compact = scrolled || isBoutique;
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu on route change
   useEffect(() => {
     setIsOpen(false);
-  }, [location]);
+  }, [location.pathname]);
 
-  const navLinks = [
-    { name: 'Accueil', href: '/' },
-    { name: 'À propos', href: '/about' },
-    { name: 'Services', href: '/services' },
-    { name: 'Réalisations', href: '/portfolio' },
-    { 
-      name: 'Boutique', 
-      href: '/boutique',
-      dropdown: [
-        { name: 'Accueil Boutique', href: '/boutique' },
-        { name: 'Catalogue Produits', href: '/boutique/produits' },
-        { name: 'Profil Fournisseur', href: '/boutique/profil' },
-      ]
-    },
-    { name: 'Contact', href: '/contact' },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 backdrop-blur-xl border-b border-dust-grey py-3' : 'bg-transparent py-6 md:py-8'}`}>
-      <motion.div 
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-racing-red origin-left"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        compact ? 'border-b border-white/[0.07] bg-night/85 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
+      }`}
+    >
+      <motion.div
+        aria-hidden="true"
         style={{ scaleX }}
+        className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-ruby via-ruby-bright to-ember"
       />
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-10 md:h-auto">
-        <Link to="/" className="flex items-center gap-3 group">
-          <motion.div 
-            whileHover={{ rotate: 90 }}
-            transition={{ duration: 0.5, ease: "circOut" }}
-            className="w-10 h-10 md:w-12 md:h-12 bg-taupe-grey rounded-xl flex items-center justify-center shadow-2xl shadow-taupe-grey/20 group-hover:bg-racing-red transition-colors"
-          >
-            <div className="w-4 h-4 md:w-5 md:h-5 bg-white rotate-45" />
-          </motion.div>
-          <div className="flex flex-col">
-            <span className="text-xl md:text-2xl font-display font-extrabold tracking-tighter text-taupe-grey leading-none">RUBIS</span>
-            <span className="text-[10px] md:text-xs font-bold tracking-[0.4em] text-racing-red uppercase -mt-1">Entreprises</span>
-          </div>
-        </Link>
 
-        <div className="hidden md:flex items-center gap-12">
-          {navLinks.map((link) => (
-            <div 
-              key={link.name} 
-              className="relative group"
-              onMouseEnter={() => link.dropdown && setIsBoutiqueOpen(true)}
-              onMouseLeave={() => link.dropdown && setIsBoutiqueOpen(false)}
-            >
-              <Link 
-                to={link.href} 
-                className={`text-sm font-bold transition-all uppercase tracking-[0.2em] flex items-center gap-2 ${location.pathname.startsWith(link.href) && link.href !== '/' ? 'text-racing-red' : 'text-taupe-grey/70 hover:text-racing-red'}`}
-              >
-                {link.name}
-                {link.dropdown && <ChevronDown className={`w-3 h-3 transition-transform ${isBoutiqueOpen ? 'rotate-180' : ''}`} />}
-              </Link>
-
-              {link.dropdown && (
-                <AnimatePresence>
-                  {isBoutiqueOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full left-0 w-64 bg-white shadow-2xl rounded-3xl border border-dust-grey py-6 mt-4 overflow-hidden"
-                    >
-                      {link.dropdown.map((sub) => (
-                        <Link
-                          key={sub.name}
-                          to={sub.href}
-                          className="block px-8 py-4 text-xs font-bold text-taupe-grey/60 hover:text-racing-red hover:bg-soft-blush transition-all uppercase tracking-widest"
-                        >
-                          {sub.name}
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4">
-          <Link to="/contact" className="hidden lg:flex px-8 py-3 bg-racing-red text-white text-xs font-bold rounded-full uppercase tracking-widest hover:bg-racing-red/90 transition-all shadow-xl shadow-racing-red/20">
-            Devis Express
+      <nav aria-label="Navigation principale" className="container-x">
+        <div
+          className={`flex items-center justify-between transition-all duration-500 ${
+            scrolled || isBoutique ? 'h-16 md:h-[72px]' : 'h-20 md:h-24'
+          }`}
+        >
+          <Link to="/" className="group flex shrink-0 items-center" aria-label="Rubis Entreprises IRT — Accueil">
+            <img
+              src={MEDIA.logoLight}
+              alt="Rubis Entreprises IRT"
+              width={452}
+              height={185}
+              className={`w-auto transition-all duration-500 ${compact ? 'h-8 md:h-9' : 'h-9 md:h-11'}`}
+            />
           </Link>
-          <button 
-            className="md:hidden w-12 h-12 flex items-center justify-center text-taupe-grey bg-soft-blush border border-dust-grey rounded-full hover:bg-dust-grey transition-colors" 
-            onClick={() => setIsOpen(true)}
-            aria-label="Ouvrir le menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+
+          <ul className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link) => {
+              const active = isLinkActive(location.pathname, link.href);
+              const hasDropdown = Boolean(link.dropdown);
+
+              return (
+                <li key={link.name} className="group relative">
+                  <Link
+                    to={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    aria-haspopup={hasDropdown ? 'true' : undefined}
+                    className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium tracking-wide transition-colors duration-300 ${
+                      active ? 'text-ivory' : 'text-ivory/65 hover:text-ivory'
+                    }`}
+                  >
+                    {link.name}
+                    {hasDropdown && (
+                      <ChevronDown
+                        className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-ruby to-transparent"
+                      />
+                    )}
+                  </Link>
+
+                  {hasDropdown && (
+                    <div className="invisible absolute left-0 top-full w-[340px] translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                      <div className="glass overflow-hidden rounded-2xl border border-white/10 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
+                        {link.dropdown!.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            to={sub.href}
+                            className={`group/item flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors duration-300 ${
+                              location.pathname === sub.href
+                                ? 'bg-ruby/15 text-ivory'
+                                : 'text-ivory/75 hover:bg-white/[0.06] hover:text-ivory'
+                            }`}
+                          >
+                            <span>
+                              <span className="block text-[13px] font-semibold">{sub.name}</span>
+                              <span className="mt-0.5 block text-[11px] text-mist">{sub.hint}</span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-ruby opacity-0 transition-all duration-300 group-hover/item:translate-x-0.5 group-hover/item:opacity-100"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/contact"
+              className="group hidden items-center gap-2 rounded-full bg-ruby px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white shadow-[0_10px_34px_-12px_rgba(232,29,37,0.95)] transition-all duration-300 hover:bg-ruby-bright sm:inline-flex"
+            >
+              Demander un devis
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-ivory transition-colors duration-300 hover:border-white/35 hover:bg-white/10 lg:hidden"
+              onClick={() => setIsOpen(true)}
+              aria-label="Ouvrir le menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
+      </nav>
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed inset-0 bg-taupe-grey z-[60] flex flex-col p-10"
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu de navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[70] flex flex-col bg-night/95 backdrop-blur-2xl lg:hidden"
           >
-            <div className="flex justify-between items-center mb-20">
-              <Link to="/" className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-racing-red rounded-xl flex items-center justify-center shadow-2xl shadow-racing-red/20">
-                  <div className="w-4 h-4 bg-white rotate-45" />
-                </div>
-                <span className="text-2xl font-display font-extrabold tracking-tighter text-white uppercase">RUBIS</span>
+            <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0 opacity-40" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 top-0 h-[380px] w-[380px] rounded-full bg-ruby/20 blur-[120px]"
+            />
+
+            <div className="container-x relative flex h-20 items-center justify-between">
+              <Link to="/" onClick={() => setIsOpen(false)} aria-label="Rubis Entreprises IRT — Accueil">
+                <img src={MEDIA.logoLight} alt="Rubis Entreprises IRT" width={452} height={185} className="h-9 w-auto" />
               </Link>
-              <button className="w-14 h-14 flex items-center justify-center text-white bg-white/10 rounded-full border border-white/10" onClick={() => setIsOpen(false)}>
-                <X className="w-6 h-6" />
+              <button
+                type="button"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-ivory"
+                onClick={() => setIsOpen(false)}
+                aria-label="Fermer le menu"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-col gap-10 overflow-y-auto no-scrollbar pb-12">
-              {navLinks.map((link) => (
-                <div key={link.name} className="flex flex-col gap-6">
-                  <Link 
-                    to={link.href} 
-                    className="text-4xl font-display font-extrabold text-white hover:text-racing-red transition-colors flex items-center justify-between uppercase leading-none"
+            <div className="no-scrollbar relative flex-1 overflow-y-auto px-5 pb-8 pt-4 sm:px-8">
+              <ul className="flex flex-col">
+                {NAV_LINKS.map((link, index) => (
+                  <motion.li
+                    key={link.name}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.06 + index * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="border-b border-white/[0.07] py-4"
                   >
-                    {link.name}
-                  </Link>
-                  {link.dropdown && (
-                    <div className="flex flex-col gap-6 pl-6 border-l border-white/10">
-                      {link.dropdown.map((sub) => (
-                        <Link
-                          key={sub.name}
-                          to={sub.href}
-                          className="text-lg font-bold text-white/40 hover:text-racing-red transition-colors uppercase tracking-widest"
-                        >
-                          {sub.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+                    <Link
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-baseline gap-4"
+                    >
+                      <span className="font-mono text-[11px] text-ruby">0{index + 1}</span>
+                      <span
+                        className={`font-display text-[1.9rem] font-bold leading-none tracking-tight ${
+                          isLinkActive(location.pathname, link.href) ? 'text-ruby-bright' : 'text-ivory'
+                        }`}
+                      >
+                        {link.name}
+                      </span>
+                    </Link>
+
+                    {link.dropdown && (
+                      <div className="mt-3 grid grid-cols-2 gap-2 pl-8">
+                        {link.dropdown.slice(1).map((sub) => (
+                          <Link
+                            key={sub.href}
+                            to={sub.href}
+                            onClick={() => setIsOpen(false)}
+                            className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[12px] font-medium text-ivory/75 transition-colors hover:border-ruby/40 hover:text-ivory"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </motion.li>
+                ))}
+              </ul>
             </div>
 
-            <div className="mt-auto pt-10 border-t border-white/10">
-              <Link 
-                to="/contact" 
-                className="w-full py-6 bg-racing-red text-white font-bold rounded-full flex items-center justify-center gap-3 shadow-2xl shadow-racing-red/20 uppercase tracking-widest text-xs"
-              >
-                Demander un devis
-              </Link>
+            <div className="relative border-t border-white/[0.07] px-5 py-5 sm:px-8">
+              <div className="flex flex-col gap-3">
+                <Link to="/contact" onClick={() => setIsOpen(false)} className="btn-primary w-full">
+                  Demander un devis
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <div className="flex items-center justify-between gap-3">
+                  <a
+                    href={CONTACT.phoneStandardHref}
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mist"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-ruby" aria-hidden="true" />
+                    {CONTACT.phoneStandard}
+                  </a>
+                  <a
+                    href={CONTACT.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mist"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5 text-[#3ddc84]" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

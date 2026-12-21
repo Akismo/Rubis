@@ -1,253 +1,335 @@
-import React, { useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { 
-  CheckCircle2, ChevronRight, ShieldCheck, Star,
-  MessageSquare, ArrowLeft, Download, ShoppingBag,
-  Zap, Cpu, Rocket, Shield, Globe, Award
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  FileText,
+  MessageSquare,
 } from 'lucide-react';
+import {
+  CONTACT,
+  PRODUCTS,
+  getExpertise,
+  getProduct,
+  productImage,
+  productVisual,
+  relatedProducts,
+} from '../data/catalog';
+import CTASection from '../components/CTASection';
+import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 
-// --- Types ---
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  ref: string;
-  image: string;
-  price: string;
-  moq: string;
-  stock: 'En stock' | 'Sur commande';
-  rating: number;
-  reviews: number;
-  badge?: 'BEST SELLER' | 'CERTIFIED' | 'NEW' | 'TOP';
-  description?: string;
-  specs?: { label: string; value: string }[];
-}
+export default function ProductDetailPage() {
+  const { slug } = useParams();
+  const product = getProduct(slug);
+  const [active, setActive] = useState(0);
 
-// --- Data (Shared with Products.tsx) ---
-const PRODUCTS: Product[] = [
-  { 
-    id: 1, 
-    name: 'OLT GPON 16 Ports - Haute Densité', 
-    category: 'OLT & ONU', 
-    ref: 'RBS-OLT-16G', 
-    image: 'https://picsum.photos/seed/olt1/800/800', 
-    price: 'Sur devis', 
-    moq: '1 unité', 
-    stock: 'En stock', 
-    rating: 5, 
-    reviews: 12, 
-    badge: 'BEST SELLER',
-    description: 'L\'OLT GPON 16 ports de Rubis Entreprises est une solution de classe opérateur conçue pour les déploiements FTTH à grande échelle. Il offre une haute densité de ports, une fiabilité exceptionnelle et une gestion simplifiée pour les fournisseurs de services Internet.',
-    specs: [
-      { label: 'Ports PON', value: '16 ports GPON' },
-      { label: 'Capacité de commutation', value: '208 Gbps' },
-      { label: 'Uplink', value: '4*10GE SFP+, 4*GE SFP, 4*GE RJ45' },
-      { label: 'Ratio de split', value: '1:128' },
-      { label: 'Alimentation', value: 'Double AC/DC Redondante' }
-    ]
-  },
-  { id: 2, name: 'Câble Fibre Optique ADSS 48 Fibres', category: 'Fibre Optique & Câbles', ref: 'RBS-FIB-ADSS48', image: 'https://picsum.photos/seed/fiber1/800/800', price: 'Sur devis', moq: '1000m', stock: 'En stock', rating: 4.8, reviews: 24, badge: 'CERTIFIED' },
-  { id: 3, name: 'Routeur WiFi 6 Mesh Entreprise', category: 'Routeurs & WiFi', ref: 'RBS-WIFI6-MESH', image: 'https://picsum.photos/seed/router1/800/800', price: 'Sur devis', moq: '5 unités', stock: 'En stock', rating: 4.9, reviews: 8, badge: 'TOP' },
-  { id: 4, name: 'Soudeuse Fibre Optique Haute Précision', category: 'Outils Fibre', ref: 'RBS-SPLICER-X1', image: 'https://picsum.photos/seed/splicer1/800/800', price: 'Sur devis', moq: '1 unité', stock: 'Sur commande', rating: 5, reviews: 15, badge: 'CERTIFIED' },
-  { id: 5, name: 'ONU GPON WiFi AC Dual Band', category: 'OLT & ONU', ref: 'RBS-ONU-WAC', image: 'https://picsum.photos/seed/onu1/800/800', price: 'Sur devis', moq: '50 unités', stock: 'En stock', rating: 4.7, reviews: 32, badge: 'BEST SELLER' },
-  { id: 6, name: 'Splitter Optique PLC 1:16', category: 'Composants Optiques', ref: 'RBS-SPL-116', image: 'https://picsum.photos/seed/splitter1/800/800', price: 'Sur devis', moq: '10 unités', stock: 'En stock', rating: 4.6, reviews: 18, badge: 'TOP' },
-  { id: 7, name: 'Antenne 5G MIMO Extérieure', category: 'Équipements 5G', ref: 'RBS-5G-MIMO', image: 'https://picsum.photos/seed/5g1/800/800', price: 'Sur devis', moq: '2 unités', stock: 'Sur commande', rating: 4.9, reviews: 45, badge: 'CERTIFIED' },
-  { id: 8, name: 'Onduleur Rackable 3kVA Online', category: 'Énergie & Onduleurs', ref: 'RBS-UPS-3K', image: 'https://picsum.photos/seed/ups2/800/800', price: 'Sur devis', moq: '1 unité', stock: 'En stock', rating: 4.8, reviews: 10, badge: 'TOP' },
-];
-
-const ProductDetailPage = () => {
-  const { slug } = useParams<{ slug: string }>();
-  
-  const product = useMemo(() => {
-    return PRODUCTS.find(p => p.name.toLowerCase().replace(/ /g, '-') === slug);
+  useEffect(() => {
+    setActive(0);
   }, [slug]);
-
-  React.useEffect(() => {
-    if (product) {
-      document.title = `${product.name} | Rubis Entreprises`;
-    }
-  }, [product]);
 
   if (!product) {
     return (
-      <div className="pt-40 pb-20 text-center">
-        <h1 className="text-4xl font-bold mb-4">Produit non trouvé</h1>
-        <Link to="/boutique/produits" className="text-ruby font-bold hover:underline">Retour au catalogue</Link>
-      </div>
+      <section className="container-x flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+        <span className="text-outline font-display text-7xl font-bold leading-none">404</span>
+        <h1 className="mt-6 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
+          Cette solution n’est pas (ou plus) au catalogue.
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-mist">
+          Le lien est peut-être incomplet. Parcourez les {PRODUCTS.length} familles de solutions disponibles ou
+          décrivez-nous directement votre besoin.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/boutique/produits" className="btn-primary">
+            Retour au catalogue
+          </Link>
+          <Link to="/contact" className="btn-outline">
+            Nous contacter
+          </Link>
+        </div>
+      </section>
     );
   }
 
+  const expertise = getExpertise(product.expertise);
+  const shots = [
+    { src: productImage(product), alt: productVisual(product).alt, label: 'Photo' },
+    ...expertise.gallery,
+  ].filter((shot, index, all) => all.findIndex((item) => item.src === shot.src) === index);
+  const current = shots[Math.min(active, shots.length - 1)];
+  const related = relatedProducts(product, 3);
+  const whatsappHref = `${CONTACT.whatsapp}?text=${encodeURIComponent(
+    `Bonjour Rubis Entreprises IRT, je souhaite obtenir un devis pour : ${product.name}.`
+  )}`;
+
   return (
-    <div className="bg-soft-blush min-h-screen font-sans">
-      {/* Breadcrumbs */}
-      <div className="bg-white border-b border-dust-grey py-6">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-taupe-grey/40">
-            <Link to="/" className="hover:text-racing-red transition-colors">Accueil</Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link to="/boutique" className="hover:text-racing-red transition-colors">Boutique</Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link to="/boutique/produits" className="hover:text-racing-red transition-colors">Produits</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-taupe-grey">{product.name}</span>
-          </div>
+    <>
+      {/* Fil d'Ariane */}
+      <div className="border-b border-white/[0.07] bg-carbon/60">
+        <div className="container-x flex items-center gap-2 py-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
+          <Link to="/boutique" className="transition-colors hover:text-ivory">
+            Boutique
+          </Link>
+          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          <Link to="/boutique/produits" className="transition-colors hover:text-ivory">
+            Catalogue
+          </Link>
+          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          <span className="truncate text-ivory/80" aria-current="page">
+            {product.name}
+          </span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 py-16">
-        <Link to="/boutique/produits" className="inline-flex items-center gap-3 text-[10px] font-bold text-taupe-grey/60 hover:text-racing-red transition-colors mb-12 uppercase tracking-widest">
-          <ArrowLeft className="w-4 h-4" /> Retour au catalogue
-        </Link>
+      <section className="relative overflow-hidden pb-20 pt-10 sm:pb-24 sm:pt-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-ruby/[0.12] blur-[150px]"
+        />
+        <div className="container-x relative grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+          {/* Galerie */}
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-carbon">
+              <div className="relative aspect-[16/11] overflow-hidden">
+                <img
+                  key={current.src}
+                  src={current.src}
+                  alt={current.alt}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-night/10" />
+                <span className="absolute left-5 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-night/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/85 backdrop-blur-md">
+                  <span className="text-ruby">{expertise.index}</span>
+                  {expertise.title}
+                </span>
+                <span className="absolute bottom-4 right-5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/70">
+                  {current.label}
+                </span>
+              </div>
+            </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-start">
-          {/* Image Section */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white p-8 md:p-12 rounded-[4rem] border border-dust-grey shadow-2xl"
-          >
-            <div className="relative aspect-square rounded-[3rem] overflow-hidden bg-soft-blush border border-dust-grey">
-              <img 
-                src={product.image} 
-                alt={product.name} 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                referrerPolicy="no-referrer"
-              />
-              {product.badge && (
-                <div className="absolute top-8 left-8">
-                  <span className="px-5 py-2 bg-racing-red text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full shadow-2xl shadow-racing-red/20">
-                    {product.badge}
+            <div className="mt-3 grid grid-cols-4 gap-3">
+              {shots.map((shot, index) => (
+                <button
+                  key={shot.src + index}
+                  type="button"
+                  onClick={() => setActive(index)}
+                  aria-label={`Afficher le visuel : ${shot.label}`}
+                  aria-pressed={index === active}
+                  className={`group relative aspect-[4/3] overflow-hidden rounded-xl border transition-all duration-300 ${
+                    index === active ? 'border-ruby ring-2 ring-ruby/30' : 'border-white/10 hover:border-white/30'
+                  }`}
+                >
+                  <img
+                    src={shot.src}
+                    alt=""
+                    loading="lazy"
+                    className={`h-full w-full object-cover transition-all duration-500 ${
+                      index === active ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
+                    }`}
+                  />
+                  <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-night/95 to-transparent px-2 pb-1.5 pt-4 text-left font-mono text-[9px] uppercase tracking-[0.12em] text-ivory/85">
+                    {shot.label}
                   </span>
-                </div>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Info Section */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-          >
-            <div className="flex justify-between items-start mb-6">
-              <span className="text-[10px] font-bold text-racing-red uppercase tracking-[0.3em]">{product.category}</span>
-              <span className="text-[10px] font-bold text-taupe-grey/30 uppercase tracking-widest">REF: {product.ref}</span>
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl font-display font-extrabold text-taupe-grey mb-8 leading-[1] uppercase">{product.name}</h1>
-            
-            <div className="flex flex-wrap items-center gap-4 mb-10">
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'text-racing-red fill-current' : 'text-dust-grey'}`} />
-                ))}
-              </div>
-              <span className="text-xs text-taupe-grey/40 font-bold uppercase tracking-widest">({product.reviews} avis)</span>
-              <span className="hidden sm:block w-px h-4 bg-dust-grey" />
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-racing-red" />
-                <span className="text-[10px] font-bold text-racing-red uppercase tracking-widest">Certifié</span>
-              </div>
+                </button>
+              ))}
             </div>
 
-            <div className="bg-white p-10 md:p-16 rounded-[4rem] border border-dust-grey shadow-2xl mb-12">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-8 mb-10">
-                <div>
-                  <p className="text-[10px] font-bold text-taupe-grey/30 uppercase tracking-widest mb-3">Prix indicatif</p>
-                  <p className="text-4xl md:text-5xl font-display font-extrabold text-racing-red">{product.price}</p>
-                </div>
-                <div className="sm:text-right">
-                  <p className="text-[10px] font-bold text-taupe-grey/30 uppercase tracking-widest mb-3">Quantité Min. (MOQ)</p>
-                  <p className="text-xl font-display font-bold text-taupe-grey uppercase">{product.moq}</p>
-                </div>
-              </div>
+            <p className="mt-4 text-[12px] leading-relaxed text-mist/70">
+              Visuels d’illustration : photographies réelles et rendus 3D réalisés pour Rubis Entreprises IRT.
+            </p>
+          </Reveal>
 
-              <div className="flex items-center gap-3 mb-10">
-                <div className={`w-3 h-3 rounded-full ${product.stock === 'En stock' ? 'bg-racing-red' : 'bg-taupe-grey'}`} />
-                <span className="text-[10px] font-bold text-taupe-grey/60 uppercase tracking-widest">{product.stock}</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Link to="/contact" className="px-10 py-5 bg-taupe-grey text-white font-bold rounded-full hover:bg-racing-red transition-all text-center shadow-2xl shadow-taupe-grey/20 uppercase tracking-widest text-[10px]">
-                  Demander un devis
-                </Link>
-                <a href="https://wa.me/2250566982608" className="px-10 py-5 bg-[#25D366] text-white font-bold rounded-full hover:bg-[#25D366]/90 transition-all text-center flex items-center justify-center gap-3 shadow-2xl shadow-emerald-500/10 uppercase tracking-widest text-[10px]">
-                  <MessageSquare className="w-5 h-5" /> WhatsApp
-                </a>
-              </div>
+          {/* Informations */}
+          <Reveal delay={0.08}>
+            <div className="eyebrow-dot">
+              <span>Famille de solutions</span>
+              <span className="h-px w-7 bg-white/20" aria-hidden="true" />
+              <Link to={`/boutique/produits?cat=${expertise.id}`} className="transition-colors hover:text-ivory">
+                {expertise.title}
+              </Link>
             </div>
 
-            <div className="space-y-12">
-              <div>
-                <h3 className="text-xl font-display font-bold text-taupe-grey mb-6 uppercase tracking-tight">Description</h3>
-                <p className="text-base text-taupe-grey/60 leading-relaxed font-medium">
-                  {product.description || "Ce produit de haute qualité est conçu pour répondre aux exigences les plus strictes des infrastructures réseau modernes. Fiabilité, performance et durabilité sont au cœur de sa conception."}
-                </p>
-              </div>
+            <h1 className="mt-5 font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3rem]">
+              {product.name}
+            </h1>
+            <p className="mt-4 font-display text-lg font-semibold leading-snug text-ruby-bright sm:text-xl">
+              {product.tagline}
+            </p>
+            <p className="mt-5 text-[15px] leading-relaxed text-mist sm:text-base">{product.description}</p>
 
-              {product.specs && (
-                <div>
-                  <h3 className="text-xl font-display font-bold text-taupe-grey mb-6 uppercase tracking-tight">Spécifications Techniques</h3>
-                  <div className="grid grid-cols-1 gap-2">
-                    {product.specs.map((spec, idx) => (
-                      <div key={idx} className="flex justify-between py-4 border-b border-dust-grey group">
-                        <span className="text-[10px] font-bold text-taupe-grey/40 uppercase tracking-widest group-hover:text-racing-red transition-colors">{spec.label}</span>
-                        <span className="text-[10px] font-bold text-taupe-grey uppercase tracking-widest">{spec.value}</span>
-                      </div>
-                    ))}
-                  </div>
+            {/* Points clés */}
+            <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+              {product.highlights.map((highlight, index) => (
+                <div
+                  key={highlight.label}
+                  className={`bg-carbon p-4 sm:p-5 ${product.highlights.length % 2 === 1 && index === product.highlights.length - 1 ? 'sm:col-span-2' : ''}`}
+                >
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">{highlight.label}</dt>
+                  <dd className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-ivory">
+                    {highlight.value}
+                  </dd>
                 </div>
-              )}
+              ))}
+            </dl>
+
+            {product.brands && product.brands.length > 0 && (
+              <div className="mt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">Marques & constructeurs</p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {product.brands.map((brand) => (
+                    <span key={brand} className="chip">
+                      {brand}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                to={`/contact?produit=${product.slug}`}
+                className="btn-primary group"
+              >
+                Demander un devis
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                <MessageSquare className="h-4 w-4 text-[#3ddc84]" aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a href={CONTACT.catalogue} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                <FileText className="h-4 w-4 text-ruby" aria-hidden="true" />
+                Catalogue PDF
+              </a>
             </div>
-          </motion.div>
-        </div>
-      </main>
-
-      {/* Garantie Section */}
-      <section className="py-32 bg-taupe-grey relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(232,29,37,0.1),transparent)]" />
-        <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
-            {[
-              { icon: <ShieldCheck className="w-10 h-10" />, title: 'Qualité Garantie', desc: 'Inspection rigoureuse.' },
-              { icon: <Zap className="w-10 h-10" />, title: 'Livraison Rapide', desc: 'Stock local Abidjan.' },
-              { icon: <Cpu className="w-10 h-10" />, title: 'Support Expert', desc: 'Assistance technique.' },
-              { icon: <Globe className="w-10 h-10" />, title: 'Export Afrique', desc: 'Logistique intégrée.' },
-            ].map((item, idx) => (
-              <div key={idx} className="text-center group">
-                <div className="w-20 h-20 bg-white/5 rounded-[2rem] flex items-center justify-center text-racing-red mx-auto mb-8 border border-white/10 group-hover:bg-racing-red group-hover:text-white transition-all duration-500">
-                  {item.icon}
-                </div>
-                <h4 className="text-white font-display font-bold mb-3 uppercase tracking-tight">{item.title}</h4>
-                <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+            <p className="mt-4 text-[12px] leading-relaxed text-mist/70">
+              Prix et configuration établis sur devis, selon votre contexte et votre budget.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* SEO Schema */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Product",
-          "name": product.name,
-          "image": product.image,
-          "description": product.description,
-          "sku": product.ref,
-          "brand": {
-            "@type": "Brand",
-            "name": "Rubis Entreprises"
-          },
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "XOF",
-            "availability": "https://schema.org/InStock"
-          }
-        })}
-      </script>
-    </div>
-  );
-};
+      {/* Prestations comprises + expertise */}
+      <section className="border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <div className="eyebrow-dot">
+              <span>Ce que nous prenons en charge</span>
+            </div>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+              Une prestation <span className="text-ruby-gradient">clé en main.</span>
+            </h2>
+            <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
+              {product.includes.map((item, index) => (
+                <Reveal key={item} delay={index * 0.05}>
+                  <li className="flex h-full items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.025] p-5 text-[15px] leading-snug text-ivory/90">
+                    <span className="font-mono text-[11px] text-ruby">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="flex-1">{item}</span>
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ruby" aria-hidden="true" />
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
 
-export default ProductDetailPage;
+          <Reveal delay={0.1}>
+            <div className="relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-night">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <img
+                  src={expertise.render}
+                  alt={expertise.renderAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent" />
+                <span className="absolute left-5 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/70">
+                  Vision 3D · {expertise.index}
+                </span>
+              </div>
+              <div className="p-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">Expertise mobilisée</p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em]">{expertise.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist">{expertise.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {expertise.groups.map((group) => (
+                    <span key={group.title} className="chip">
+                      {group.title}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  to={`/services#${expertise.id}`}
+                  className="group mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ivory/85 transition-colors hover:text-ruby-bright"
+                >
+                  Découvrir l’expertise en détail
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Solutions associées */}
+      {related.length > 0 && (
+        <section className="py-20 sm:py-24">
+          <div className="container-x">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="eyebrow-dot">
+                  <span>Dans la même expertise</span>
+                </div>
+                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                  Solutions <span className="text-outline">associées.</span>
+                </h2>
+              </div>
+              <Link
+                to={`/boutique/produits?cat=${expertise.id}`}
+                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist transition-colors hover:text-ivory"
+              >
+                Tout voir dans {expertise.title}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item, index) => (
+                <Reveal key={item.slug} delay={index * 0.07} className="h-full">
+                  <ProductCard product={item} />
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-10">
+              <Link
+                to="/boutique/produits"
+                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist transition-colors hover:text-ivory"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Retour à tout le catalogue
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CTASection
+        kicker="Un projet autour de cette solution ?"
+        title={
+          <>
+            Parlons de votre contexte, <span className="text-ruby-gradient">nous ferons le reste.</span>
+          </>
+        }
+        text={`Décrivez-nous vos besoins pour « ${product.name} » : nous revenons vers vous avec une proposition adaptée.`}
+      />
+    </>
+  );
+}
