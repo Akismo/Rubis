@@ -177,12 +177,7 @@ export default function ProductsPage() {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <div className="eyebrow-dot">
-                  <span className="text-ruby">A</span>
-                  <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                  <span>Collections constructeurs</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                   Quatre gammes, <span className="text-outline">un même écosystème.</span>
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-mist">
@@ -218,12 +213,7 @@ export default function ProductsPage() {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-2xl">
-              <div className="eyebrow-dot">
-                <span className="text-ruby">B</span>
-                <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                <span>Produits constructeurs</span>
-              </div>
-              <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                 {activeCollection ? (
                   activeCollection.name
                 ) : activeType ? (
@@ -348,11 +338,7 @@ export default function ProductsPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filteredProducts.map((product, index) => (
                 <Reveal key={product.slug} delay={(index % 3) * 0.06} className="h-full">
-                  <ShopProductCard
-                    product={product}
-                    showCollection
-                    collectionLabel={getCollection(product.collection)?.shortName}
-                  />
+                  <ShopProductCard product={product} />
                 </Reveal>
               ))}
             </div>
@@ -383,12 +369,7 @@ export default function ProductsPage() {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="max-w-2xl">
-                <div className="eyebrow-dot">
-                  <span className="text-ruby">C</span>
-                  <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                  <span>Familles de solutions</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                   {activeCat ? getExpertise(activeCat).title : 'Au-delà du matériel,'}{' '}
                   {!activeCat && <span className="text-outline">les familles Rubis.</span>}
                 </h2>
@@ -460,12 +441,7 @@ export default function ProductsPage() {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="max-w-2xl">
-                <div className="eyebrow-dot">
-                  <span className="text-ruby">D</span>
-                  <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                  <span>Solutions par secteur</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                   Des architectures prêtes à <span className="text-ruby-gradient">adapter à votre site.</span>
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-mist">

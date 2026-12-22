@@ -139,12 +139,7 @@ export default function ServicesPage() {
                   {expertise.groups.map((group, groupIndex) => (
                     <Reveal key={group.title} delay={groupIndex * 0.07}>
                       <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors duration-500 hover:border-ruby/35 sm:p-7">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">
-                            {expertise.index}.{groupIndex + 1} — {group.kicker}
-                          </span>
-                        </div>
-                        <h3 className="mt-2.5 font-display text-xl font-bold tracking-[-0.015em] sm:text-2xl">
+                        <h3 className="font-display text-xl font-bold tracking-[-0.015em] sm:text-2xl">
                           {group.title}
                         </h3>
                         <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -184,10 +179,7 @@ export default function ServicesPage() {
           <Reveal className="rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-7 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <div className="eyebrow-dot">
-                  <span>Et concrètement ?</span>
-                </div>
-                <h2 className="mt-4 max-w-2xl font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
+                <h2 className="max-w-2xl font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
                   Découvrez comment ces expertises se combinent dans nos scénarios d’application.
                 </h2>
               </div>

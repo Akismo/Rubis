@@ -120,15 +120,7 @@ export default function ShopProductDetail({ product }: ShopProductDetailProps) {
 
           {/* Informations produit */}
           <Reveal delay={0.08}>
-            <div className="eyebrow-dot">
-              <span className="text-ruby">{product.brand}</span>
-              <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-              <Link to={`/boutique/collections/${collection.slug}`} className="transition-colors hover:text-ivory">
-                {collection.shortName}
-              </Link>
-            </div>
-
-            <h1 className="mt-5 font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3rem]">
+            <h1 className="font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3rem]">
               {product.name}
             </h1>
 
@@ -366,10 +358,7 @@ export default function ShopProductDetail({ product }: ShopProductDetailProps) {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="eyebrow-dot">
-                  <span>À découvrir aussi</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                   Autres <span className="text-outline">modèles.</span>
                 </h2>
               </div>

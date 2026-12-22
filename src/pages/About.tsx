@@ -206,11 +206,10 @@ export default function AboutPage() {
             {METHODE.map((step, index) => (
               <Reveal key={step.index} delay={index * 0.07} className="bg-carbon">
                 <li className="flex h-full flex-col p-7 sm:p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ruby">Étape {step.index}</span>
+                  <div className="flex items-center justify-end">
                     <span className="h-2 w-2 rounded-full bg-ruby shadow-[0_0_16px_3px_rgba(232,29,37,0.6)]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-8 font-display text-xl font-bold tracking-[-0.01em] sm:text-2xl">{step.title}</h3>
+                  <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.01em] sm:text-2xl">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-mist">{step.text}</p>
                 </li>
               </Reveal>
@@ -249,12 +248,7 @@ export default function AboutPage() {
 
           <div>
             <Reveal>
-              <div className="eyebrow-dot">
-                <span>05</span>
-                <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                <span>Marques & partenaires</span>
-              </div>
-              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.03] tracking-[-0.02em] sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold leading-[1.03] tracking-[-0.02em] sm:text-4xl">
                 Les technologies que nous <span className="text-outline">intégrons.</span>
               </h2>
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist">

@@ -66,12 +66,7 @@ export default function CollectionPage() {
         />
         <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_1.04fr] lg:items-center lg:gap-14">
           <Reveal>
-            <div className="eyebrow-dot">
-              <span className="text-ruby">{collection.brand}</span>
-              <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-              <span>{collection.category}</span>
-            </div>
-            <h1 className="mt-5 font-display text-[2.4rem] font-bold leading-[0.98] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-[4rem]">
+            <h1 className="font-display text-[2.4rem] font-bold leading-[0.98] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-[4rem]">
               <span className="text-ruby-gradient">{collection.shortName}</span>
             </h1>
             <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-mist">{collection.name}</p>
@@ -297,9 +292,7 @@ export default function CollectionPage() {
         <div className="container-x grid gap-5 lg:grid-cols-[1.45fr_0.55fr]">
           <Reveal>
             <div className="h-full rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-              <div className="eyebrow-dot">
-                <span>À savoir</span>
-              </div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ivory">À savoir</h2>
               <ul className="mt-5 space-y-4">
                 {collection.notes.map((note) => (
                   <li key={note} className="flex gap-3.5 text-sm leading-relaxed text-mist">
@@ -312,12 +305,11 @@ export default function CollectionPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <div className="flex h-full flex-col rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">Source officielle</p>
               <a
                 href={collection.source}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-3 inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
+                className="group inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
               >
                 {collection.sourceLabel}
                 <ArrowUpRight
@@ -344,10 +336,10 @@ export default function CollectionPage() {
       {others.length > 0 && (
         <section className="py-16 sm:py-20">
           <div className="container-x">
-            <div className="eyebrow-dot">
-              <span>Découvrir aussi</span>
-            </div>
-            <div className="mt-6 grid max-w-3xl gap-5">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+              Découvrir <span className="text-outline">aussi.</span>
+            </h2>
+            <div className="mt-8 grid max-w-3xl gap-5">
               {others.map((other) => (
                 <CollectionCard key={other.slug} collection={other} variant="compact" />
               ))}

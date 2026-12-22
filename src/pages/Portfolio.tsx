@@ -146,10 +146,7 @@ export default function PortfolioPage() {
                   </Reveal>
 
                   <Reveal delay={0.08} className={reversed ? 'lg:order-1' : ''}>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ruby">
-                      Scénario {scenario.index}
-                    </span>
-                    <h3 className="mt-3 font-display text-[1.9rem] font-bold leading-[1.03] tracking-[-0.025em] sm:text-4xl">
+                    <h3 className="font-display text-[1.9rem] font-bold leading-[1.03] tracking-[-0.025em] sm:text-4xl">
                       {scenario.title}
                     </h3>
                     <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist sm:text-base">{scenario.context}</p>

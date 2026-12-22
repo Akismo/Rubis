@@ -28,13 +28,8 @@ export default function SectionHeading({
     <Reveal
       className={`${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}
     >
-      <div className={`eyebrow-dot ${centered ? 'justify-center' : ''}`}>
-        {index && <span className="text-ruby">{index}</span>}
-        {index && <span className="h-px w-7 bg-white/20" aria-hidden="true" />}
-        <span>{kicker}</span>
-      </div>
       <h2
-        className={`mt-5 font-display text-[2rem] leading-[1.03] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-[3.35rem] ${titleClassName}`}
+        className={`font-display text-[2rem] leading-[1.03] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-[3.35rem] ${titleClassName}`}
       >
         {title}
       </h2>

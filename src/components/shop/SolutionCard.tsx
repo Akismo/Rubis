@@ -18,10 +18,7 @@ export default function SolutionCard({ solution, variant = 'default' }: Solution
         to={`/boutique/solutions/${solution.slug}`}
         className="group flex h-full flex-col rounded-2xl border border-white/10 bg-night/60 p-5 transition-all duration-500 hover:-translate-y-0.5 hover:border-ruby/45 hover:bg-night"
       >
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ruby-bright">
-          {solution.eyebrow}
-        </p>
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
+        <h3 className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
           {solution.name}
         </h3>
         <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-mist">{solution.tagline}</p>
@@ -62,13 +59,10 @@ export default function SolutionCard({ solution, variant = 'default' }: Solution
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ruby-bright">
-          {solution.eyebrow}
-        </p>
-        <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ivory sm:text-2xl">
+        <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ivory sm:text-2xl">
           {solution.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-mist">{solution.tagline}</p>
+        <p className="mt-3 text-sm leading-relaxed text-mist">{solution.tagline}</p>
 
         {productNames.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-2">

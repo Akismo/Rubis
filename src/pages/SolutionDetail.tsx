@@ -75,10 +75,7 @@ export default function SolutionDetailPage() {
         />
         <div className="container-x relative grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
           <Reveal>
-            <div className="eyebrow-dot">
-              <span className="text-ruby">{solution.eyebrow}</span>
-            </div>
-            <h1 className="mt-5 font-display text-[2.3rem] font-bold leading-[1] tracking-[-0.03em] text-ivory sm:text-5xl">
+            <h1 className="font-display text-[2.3rem] font-bold leading-[1] tracking-[-0.03em] text-ivory sm:text-5xl">
               {solution.name}
             </h1>
             <p className="mt-4 font-display text-lg font-semibold leading-snug text-ruby-bright sm:text-xl">
@@ -268,9 +265,9 @@ export default function SolutionDetailPage() {
 
           {families.length > 0 && (
             <div className="mt-10 rounded-[1.5rem] border border-white/10 bg-night/60 p-6 sm:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">
+              <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-ivory">
                 Familles de solutions Rubis mobilisées
-              </p>
+              </h3>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {families.map((family) => (
                   <Link
@@ -293,9 +290,7 @@ export default function SolutionDetailPage() {
         <div className="container-x grid gap-5 lg:grid-cols-[1.45fr_0.55fr]">
           <Reveal>
             <div className="h-full rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-              <div className="eyebrow-dot">
-                <span>À savoir</span>
-              </div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ivory">À savoir</h2>
               <ul className="mt-5 space-y-4">
                 {solution.notes.map((note) => (
                   <li key={note} className="flex gap-3.5 text-sm leading-relaxed text-mist">
@@ -310,12 +305,11 @@ export default function SolutionDetailPage() {
             <div className="flex h-full flex-col rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
               {solution.source ? (
                 <>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">Pour aller plus loin</p>
                   <a
                     href={solution.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group mt-3 inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
+                    className="group inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
                   >
                     {solution.sourceLabel}
                     <ArrowUpRight
@@ -325,12 +319,9 @@ export default function SolutionDetailPage() {
                   </a>
                 </>
               ) : (
-                <>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">Sur mesure</p>
-                  <p className="mt-3 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
-                    Une architecture adaptée à votre site
-                  </p>
-                </>
+                <p className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
+                  Une architecture adaptée à votre site
+                </p>
               )}
               <p className="mt-4 text-sm leading-relaxed text-mist">
                 Prix, disponibilité et configuration établis sur devis selon votre contexte.
@@ -351,10 +342,7 @@ export default function SolutionDetailPage() {
       {otherSolutions.length > 0 && (
         <section className="border-t border-white/[0.07] bg-carbon py-16 sm:py-20">
           <div className="container-x">
-            <div className="eyebrow-dot">
-              <span>Autres secteurs</span>
-            </div>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
               Autres <span className="text-outline">solutions.</span>
             </h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">

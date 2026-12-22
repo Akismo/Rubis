@@ -5,17 +5,10 @@ import Stage from './Stage';
 
 interface ShopProductCardProps {
   product: ShopProduct;
-  /** Affiche le nom de la collection au-dessus du modèle (utile hors page collection). */
-  showCollection?: boolean;
-  collectionLabel?: string;
 }
 
 /** Carte produit de la boutique : visuel détouré sur scène studio + chiffres clés. */
-export default function ShopProductCard({
-  product,
-  showCollection = false,
-  collectionLabel,
-}: ShopProductCardProps) {
+export default function ShopProductCard({ product }: ShopProductCardProps) {
   const [cover] = product.images;
 
   return (
@@ -40,11 +33,7 @@ export default function ShopProductCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ruby-bright">
-          {showCollection && collectionLabel ? `${collectionLabel} · ` : ''}
-          {product.positioning}
-        </p>
-        <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ivory">
+        <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ivory">
           {product.name}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-mist">{product.tagline}</p>

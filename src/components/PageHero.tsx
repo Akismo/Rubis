@@ -38,15 +38,9 @@ export default function PageHero({ index, kicker, title, text, children }: PageH
       </div>
 
       <div className="container-x relative">
-        <motion.div {...anim(0)} className="eyebrow-dot">
-          <span className="text-ruby">{index}</span>
-          <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-          <span>{kicker}</span>
-        </motion.div>
-
         <motion.h1
-          {...anim(0.08)}
-          className="mt-6 max-w-4xl font-display text-[2.45rem] font-bold leading-[0.98] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-[4.5rem]"
+          {...anim(0)}
+          className="max-w-4xl font-display text-[2.45rem] font-bold leading-[0.98] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-[4.5rem]"
         >
           {title}
         </motion.h1>

@@ -29,13 +29,10 @@ export default function CollectionCard({ collection, variant = 'default' }: Coll
           padded
         />
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ruby-bright">
-            {collection.brand} <span className="text-mist/60">·</span> {collection.category}
-          </p>
-          <h3 className="mt-1.5 font-display text-lg font-bold leading-tight tracking-[-0.015em] text-ivory sm:text-xl">
+          <h3 className="font-display text-lg font-bold leading-tight tracking-[-0.015em] text-ivory sm:text-xl">
             {collection.name}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-mist">{collection.tagline}</p>
+          <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-mist">{collection.tagline}</p>
           <div className="mt-auto flex items-center justify-between gap-3 pt-3.5">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/75">
               {count} modèles
@@ -71,13 +68,10 @@ export default function CollectionCard({ collection, variant = 'default' }: Coll
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ruby-bright">
-          {collection.eyebrow}
-        </p>
-        <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ivory sm:text-[1.75rem]">
+        <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ivory sm:text-[1.75rem]">
           {collection.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-mist">{collection.tagline}</p>
+        <p className="mt-3 text-sm leading-relaxed text-mist">{collection.tagline}</p>
 
         <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-white/[0.07] pt-5">
           {collection.stats.map((stat) => (

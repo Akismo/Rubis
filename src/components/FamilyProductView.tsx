@@ -128,15 +128,7 @@ export default function FamilyProductView({ product }: FamilyProductViewProps) {
 
           {/* Informations */}
           <Reveal delay={0.08}>
-            <div className="eyebrow-dot">
-              <span>Famille de solutions</span>
-              <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-              <Link to={`/boutique/produits?cat=${expertise.id}`} className="transition-colors hover:text-ivory">
-                {expertise.title}
-              </Link>
-            </div>
-
-            <h1 className="mt-5 font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3rem]">
+            <h1 className="font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3rem]">
               {product.name}
             </h1>
             <p className="mt-4 font-display text-lg font-semibold leading-snug text-ruby-bright sm:text-xl">
@@ -198,10 +190,7 @@ export default function FamilyProductView({ product }: FamilyProductViewProps) {
       <section className="border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <div className="eyebrow-dot">
-              <span>Ce que nous prenons en charge</span>
-            </div>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
               Une prestation <span className="text-ruby-gradient">clé en main.</span>
             </h2>
             <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
@@ -232,8 +221,7 @@ export default function FamilyProductView({ product }: FamilyProductViewProps) {
                 </span>
               </div>
               <div className="p-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ruby">Expertise mobilisée</p>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em]">{expertise.title}</h3>
+                <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">{expertise.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-mist">{expertise.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {expertise.groups.map((group) => (
@@ -262,12 +250,7 @@ export default function FamilyProductView({ product }: FamilyProductViewProps) {
       {shopCollections.length > 0 && (
         <section className="py-20 sm:py-24">
           <div className="container-x">
-            <div className="eyebrow-dot">
-              <span className="text-ruby">{expertise.index}</span>
-              <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-              <span>Produits constructeurs</span>
-            </div>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
               Les gammes que nous déployons <span className="text-outline">pour la téléphonie IP.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-mist">
@@ -289,10 +272,7 @@ export default function FamilyProductView({ product }: FamilyProductViewProps) {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="eyebrow-dot">
-                  <span>Dans la même expertise</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                   Solutions <span className="text-outline">associées.</span>
                 </h2>
               </div>

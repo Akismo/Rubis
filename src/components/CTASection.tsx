@@ -38,11 +38,7 @@ export default function CTASection({
 
           <div className="relative grid gap-10 p-7 sm:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:p-16">
             <div>
-              <div className="eyebrow-dot">
-                <span className="h-1.5 w-1.5 rounded-full bg-ruby" aria-hidden="true" />
-                <span>{kicker}</span>
-              </div>
-              <h2 className="mt-5 max-w-2xl font-display text-[2rem] leading-[1.02] tracking-[-0.02em] sm:text-4xl lg:text-[3.2rem]">
+              <h2 className="max-w-2xl font-display text-[2rem] leading-[1.02] tracking-[-0.02em] sm:text-4xl lg:text-[3.2rem]">
                 {title}
               </h2>
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mist sm:text-base">{text}</p>

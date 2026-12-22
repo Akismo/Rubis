@@ -71,18 +71,7 @@ function Hero() {
       </div>
 
       <div className="container-x relative pb-10 pt-36 sm:pb-12 lg:pb-14">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-          className="eyebrow-dot"
-        >
-          <span className="text-ruby">Rubis Entreprises IRT</span>
-          <span className="h-px w-7 bg-white/25" aria-hidden="true" />
-          <span>Intégrateur technologique · Abidjan</span>
-        </motion.div>
-
-        <h1 className="mt-7 max-w-5xl font-display text-[2.7rem] font-bold leading-[0.94] tracking-[-0.035em] text-ivory sm:text-6xl lg:text-[5.4rem]">
+        <h1 className="max-w-5xl font-display text-[2.7rem] font-bold leading-[0.94] tracking-[-0.035em] text-ivory sm:text-6xl lg:text-[5.4rem]">
           <motion.span
             className="block"
             initial={reduce ? false : { opacity: 0, y: 36 }}
@@ -623,9 +612,8 @@ function Method() {
                   <span className="relative z-10 flex h-[27px] w-[27px] items-center justify-center rounded-full border border-ruby/50 bg-night">
                     <span className="h-2.5 w-2.5 rounded-full bg-ruby shadow-[0_0_18px_3px_rgba(232,29,37,0.65)]" />
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ruby">Étape {step.index}</span>
                 </div>
-                <h3 className="mt-6 font-display text-2xl font-bold tracking-[-0.02em]">{step.title}</h3>
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.02em]">{step.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-mist">{step.text}</p>
               </li>
             </Reveal>

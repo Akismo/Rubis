@@ -218,12 +218,7 @@ export default function ContactPage() {
               />
 
               <div className="relative">
-                <div className="eyebrow-dot">
-                  <span>02</span>
-                  <span className="h-px w-7 bg-white/20" aria-hidden="true" />
-                  <span>Demande de devis</span>
-                </div>
-                <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
                   Décrivez votre besoin
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist">
