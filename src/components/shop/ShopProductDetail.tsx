@@ -9,6 +9,7 @@ import {
   shopPhotoNote,
   shopQuoteHref,
   shopWhatsAppHref,
+  solutionsForProduct,
 } from '../../data/shop';
 import type { ShopProduct } from '../../data/shop-types';
 import CTASection from '../CTASection';
@@ -16,6 +17,7 @@ import Reveal from '../Reveal';
 import SectionHeading from '../SectionHeading';
 import CompareTable from './CompareTable';
 import ShopProductCard from './ShopProductCard';
+import SolutionCard from './SolutionCard';
 import Stage from './Stage';
 
 interface ShopProductDetailProps {
@@ -37,6 +39,7 @@ export default function ShopProductDetail({ product }: ShopProductDetailProps) {
   const images = product.images;
   const current = images[Math.min(active, images.length - 1)];
   const related = relatedShopProducts(product, 3);
+  const solutions = solutionsForProduct(product.slug);
 
   return (
     <>
@@ -323,6 +326,39 @@ export default function ShopProductDetail({ product }: ShopProductDetailProps) {
           </Reveal>
         </div>
       </section>
+
+      {/* Ce produit dans nos solutions sectorielles */}
+      {solutions.length > 0 && (
+        <section className="border-t border-white/[0.07] bg-carbon py-20 sm:py-24">
+          <div className="container-x">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <SectionHeading
+                kicker="Ce produit dans nos solutions"
+                title={
+                  <>
+                    Le {product.model} <span className="text-outline">dans une architecture complète.</span>
+                  </>
+                }
+                text="Découvrez comment ce produit s’intègre dans nos solutions par secteur, aux côtés des autres équipements de la boutique."
+              />
+              <Link
+                to="/boutique/solutions"
+                className="inline-flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist transition-colors hover:text-ivory"
+              >
+                Toutes les solutions
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {solutions.map((solution, index) => (
+                <Reveal key={solution.slug} delay={(index % 3) * 0.06} className="h-full">
+                  <SolutionCard solution={solution} variant="compact" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Autres modèles */}
       {related.length > 0 && (

@@ -9,6 +9,16 @@
       content="Rubis Entreprises IRT SARL, intégrateur de solutions technologiques à Abidjan : informatique, réseaux d'entreprises, télécommunications, téléphonie IP et solutions audiovisuelles. Des solutions clés en main pour les entreprises, administrations et institutions."
     />
     <meta name="theme-color" content="#07070A" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rubis-theme');
+          document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/media/logo-mark.png" />
     <link rel="apple-touch-icon" href="/media/logo-mark.png" />
     <meta property="og:type" content="website" />

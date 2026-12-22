@@ -14,7 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { CONTACT, EXPERTISES, getProduct, type ExpertiseId } from '../data/catalog';
-import { getShopProduct } from '../data/shop';
+import { getShopProduct, getSolution } from '../data/shop';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
@@ -55,7 +55,8 @@ export default function ContactPage() {
   const productSlug = params.get('produit') ?? undefined;
   const familyProduct = getProduct(productSlug);
   const shopProduct = getShopProduct(productSlug);
-  const productName = shopProduct?.name ?? familyProduct?.name;
+  const solution = getSolution(params.get('solution'));
+  const productName = shopProduct?.name ?? familyProduct?.name ?? solution?.name;
   const formRef = useRef<HTMLFormElement>(null);
 
   const [nom, setNom] = useState('');
@@ -63,14 +64,17 @@ export default function ContactPage() {
   const [email, setEmail] = useState('');
   const [telephone, setTelephone] = useState('');
   const [expertise, setExpertise] = useState<string>(
-    familyProduct?.expertise ?? (shopProduct ? 'telephonie' : '')
+    familyProduct?.expertise ??
+      (shopProduct ? (shopProduct.category === 'Serveur' ? 'informatique' : 'telephonie') : '')
   );
   const [message, setMessage] = useState(
     shopProduct
       ? `Bonjour, je souhaite obtenir un devis pour : ${shopProduct.name} (${shopProduct.brand}, ${shopProduct.category}).`
       : familyProduct
         ? `Bonjour, je souhaite échanger au sujet de : ${familyProduct.name}.`
-        : ''
+        : solution
+          ? `Bonjour, je souhaite échanger au sujet de votre solution : ${solution.name}.`
+          : ''
   );
   const [sent, setSent] = useState<'email' | 'whatsapp' | null>(null);
 

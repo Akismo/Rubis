@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FileText, Globe, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { CONTACT, EXPERTISES, MEDIA } from '../data/catalog';
+import { useTheme } from '../lib/theme';
 
 const NAVIGATION = [
   { name: 'Accueil', href: '/' },
@@ -12,6 +13,8 @@ const NAVIGATION = [
 ];
 
 export default function Footer() {
+  const { theme } = useTheme();
+  const logoSrc = theme === 'light' ? MEDIA.logoRed : MEDIA.logoLight;
   const year = new Date().getFullYear();
 
   return (
@@ -27,7 +30,7 @@ export default function Footer() {
           <div>
             <Link to="/" className="inline-flex items-center" aria-label="Rubis Entreprises IRT — Accueil">
               <img
-                src={MEDIA.logoLight}
+                src={logoSrc}
                 alt="Rubis Entreprises IRT"
                 width={452}
                 height={185}
@@ -50,8 +53,13 @@ export default function Footer() {
               </a>
             </div>
             <div className="mt-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70">Collections boutique</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70">Boutique</p>
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/70">
+                <li>
+                  <Link to="/boutique/solutions" className="transition-colors hover:text-ivory">
+                    Solutions par secteur
+                  </Link>
+                </li>
                 <li>
                   <Link to="/boutique/collections/fanvil-v-series" className="transition-colors hover:text-ivory">
                     Fanvil V Series
@@ -60,6 +68,16 @@ export default function Footer() {
                 <li>
                   <Link to="/boutique/collections/zycoo-coovox-t-series" className="transition-colors hover:text-ivory">
                     Zycoo CooVox T-Series
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/boutique/collections/dell-poweredge" className="transition-colors hover:text-ivory">
+                    Dell PowerEdge
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/boutique/collections/hpe-proliant" className="transition-colors hover:text-ivory">
+                    HPE ProLiant Gen11
                   </Link>
                 </li>
               </ul>

@@ -1,6 +1,9 @@
 import { CONTACT } from './catalog';
+import { DELL_PRODUCTS } from './shop-dell';
 import { FANVIL_PHOTO_NOTE, FANVIL_PRODUCTS } from './shop-fanvil';
+import { HPE_PRODUCTS } from './shop-hpe';
 import { SHOP_COLLECTIONS } from './shop-collections';
+import { SHOP_SOLUTIONS } from './shop-solutions';
 import { ZYCOO_PRODUCTS } from './shop-zycoo';
 import type {
   Collection,
@@ -8,13 +11,21 @@ import type {
   ShopBrandId,
   ShopCategory,
   ShopProduct,
+  ShopSolution,
 } from './shop-types';
 
 /* -------------------------------------------------------------------------- */
 /*  Boutique Rubis — agrégat, filtres, recherche et liens d'action            */
 /* -------------------------------------------------------------------------- */
 
-export const SHOP_PRODUCTS: ShopProduct[] = [...FANVIL_PRODUCTS, ...ZYCOO_PRODUCTS];
+export const SHOP_PRODUCTS: ShopProduct[] = [
+  ...FANVIL_PRODUCTS,
+  ...ZYCOO_PRODUCTS,
+  ...DELL_PRODUCTS,
+  ...HPE_PRODUCTS,
+];
+
+export const SHOP_SOLUTIONS_LIST: ShopSolution[] = SHOP_SOLUTIONS;
 
 export const SHOP_COLLECTIONS_LIST: Collection[] = SHOP_COLLECTIONS;
 
@@ -41,6 +52,20 @@ export const SHOP_BRANDS: ShopBrandInfo[] = [
     category: 'IP PBX',
     specialty: 'Autocommutateurs CooVox T-Series',
   },
+  {
+    id: 'dell',
+    name: 'Dell',
+    collection: 'dell-poweredge',
+    category: 'Serveur',
+    specialty: 'Serveurs PowerEdge',
+  },
+  {
+    id: 'hpe',
+    name: 'HPE',
+    collection: 'hpe-proliant',
+    category: 'Serveur',
+    specialty: 'Serveurs ProLiant Gen11',
+  },
 ];
 
 export interface ShopCategoryInfo {
@@ -53,7 +78,24 @@ export interface ShopCategoryInfo {
 export const SHOP_CATEGORIES: ShopCategoryInfo[] = [
   { id: 'Téléphone IP', slug: 'telephone-ip', label: 'Téléphone IP', plural: 'Téléphones IP' },
   { id: 'IP PBX', slug: 'ip-pbx', label: 'IP PBX', plural: 'Autocommutateurs IP' },
+  { id: 'Serveur', slug: 'serveur', label: 'Serveur', plural: 'Serveurs' },
 ];
+
+/* -------------------------------------------------------------------------- */
+/*  Solutions par secteur                                                     */
+/* -------------------------------------------------------------------------- */
+
+export const getSolution = (slug?: string | null): ShopSolution | undefined =>
+  slug ? SHOP_SOLUTIONS_LIST.find((solution) => solution.slug === slug) : undefined;
+
+/** Solutions sectorielles qui mobilisent un produit donné. */
+export const solutionsForProduct = (productSlug: string): ShopSolution[] =>
+  SHOP_SOLUTIONS_LIST.filter((solution) => solution.products.includes(productSlug));
+
+export const solutionWhatsAppHref = (solution: ShopSolution): string =>
+  `${CONTACT.whatsapp}?text=${encodeURIComponent(
+    `Bonjour Rubis Entreprises IRT, je souhaite échanger au sujet de votre solution « ${solution.name} ».`
+  )}`;
 
 export const getShopCategoryBySlug = (slug?: string | null): ShopCategoryInfo | undefined =>
   SHOP_CATEGORIES.find((category) => category.slug === slug);
@@ -147,7 +189,9 @@ export const shopMailtoHref = (product: ShopProduct): string =>
     `Bonjour Rubis Entreprises IRT,\n\nJe souhaite obtenir un devis pour : ${product.name}.\n\nContexte / quantité : \n`
   )}`;
 
-export const shopPhotoNote = (product: ShopProduct): string =>
-  product.brandId === 'fanvil'
-    ? FANVIL_PHOTO_NOTE
-    : 'Visuels : rendus et captures officiels ZYCOO.';
+export const shopPhotoNote = (product: ShopProduct): string => {
+  if (product.brandId === 'fanvil') return FANVIL_PHOTO_NOTE;
+  if (product.brandId === 'dell') return 'Visuels : rendus produit officiels Dell Technologies.';
+  if (product.brandId === 'hpe') return 'Visuels : rendus produit officiels Hewlett Packard Enterprise.';
+  return 'Visuels : rendus et captures officiels ZYCOO.';
+};

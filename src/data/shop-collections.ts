@@ -7,6 +7,8 @@ import type { Collection } from './shop-types';
 
 const FANVIL = '/media/produits/fanvil/';
 const ZYCOO = '/media/produits/zycoo/';
+const DELL = '/media/produits/dell/';
+const HPE = '/media/produits/hpe/';
 
 export const SHOP_COLLECTIONS: Collection[] = [
   {
@@ -417,5 +419,363 @@ export const SHOP_COLLECTIONS: Collection[] = [
     ],
     source: 'https://www.zycoo.com/coovox/',
     sourceLabel: 'zycoo.com — CooVox T-Series',
+  },
+  {
+    slug: 'dell-poweredge',
+    brandId: 'dell',
+    brand: 'Dell',
+    name: 'Dell PowerEdge',
+    shortName: 'PowerEdge',
+    category: 'Serveur',
+    eyebrow: 'Collection · Serveurs',
+    tagline: 'Du serveur de site au 2U bi-socket : une gamme PowerEdge pour chaque échelle.',
+    intro:
+      'Cinq serveurs Dell PowerEdge sélectionnés pour les PME, les sites distants et les datacenters : le R260 courte profondeur, le R360 en 1U, les R660 et R760 bi-socket, et le tour T360.',
+    description:
+      'Toute la gamme intègre la gestion iDRAC9 avec API Redfish, le chiffrement et la sécurité matérielle Dell (TPM 2.0, Secure Boot, Silicon Root of Trust) et le support des processeurs Intel Xeon de dernière génération avec mémoire DDR5.',
+    heroImage: `${DELL}poweredge-r660-1.webp`,
+    heroImageAlt: 'Dell PowerEdge R660 en vue trois quarts, serveur rack 1U bi-socket',
+    stage: 'pearl',
+    stats: [
+      { value: '5', label: 'modèles : 4 rack 1U / 2U et 1 tour' },
+      { value: '128 Go → 8 To', label: 'de mémoire DDR5 selon le modèle' },
+      { value: '6 → 24', label: 'baies 2,5" maximum selon le modèle' },
+      { value: 'iDRAC9', label: 'gestion intégrée sur toute la gamme' },
+    ],
+    pillars: [
+      {
+        title: 'Du site au datacenter',
+        text: 'R260 courte profondeur et T360 en tour pour les sites et agences ; R360 en 1U ; R660 et R760 en rack pour la virtualisation, les bases de données et le stockage dense.',
+      },
+      {
+        title: 'DDR5 et PCIe Gen5',
+        text: '4 slots DDR5 sur les modèles mono-socket, 32 slots jusqu’à 8 To sur les R660 et R760 ; PCIe Gen5 sur les R660, R760 et T360.',
+      },
+      {
+        title: 'Stockage et résilience',
+        text: 'Baies 2,5" et 3,5", EDSFF E3.S Gen5 NVMe sur R660 et R760, contrôleurs PERC, amorçage redondant BOSS-N1 et alimentations redondantes.',
+      },
+      {
+        title: 'Sécurité et gestion',
+        text: 'iDRAC9, API RESTful Redfish, OpenManage Enterprise ; TPM 2.0, Secure Boot, Silicon Root of Trust et System Lockdown.',
+      },
+    ],
+    compare: {
+      columns: [
+        { slug: 'dell-poweredge-r260', label: 'R260' },
+        { slug: 'dell-poweredge-r360', label: 'R360' },
+        { slug: 'dell-poweredge-r660', label: 'R660' },
+        { slug: 'dell-poweredge-r760', label: 'R760' },
+        { slug: 'dell-poweredge-t360', label: 'T360' },
+      ],
+      rows: [
+        {
+          label: 'Positionnement',
+          values: {
+            'dell-poweredge-r260': 'Rack 1U courte profondeur',
+            'dell-poweredge-r360': 'Rack 1U',
+            'dell-poweredge-r660': 'Rack 1U · 2 sockets',
+            'dell-poweredge-r760': 'Rack 2U · 2 sockets',
+            'dell-poweredge-t360': 'Tour 4,5U',
+          },
+        },
+        {
+          label: 'Processeurs',
+          values: {
+            'dell-poweredge-r260': '1 × Xeon 6300 / E-2400 / Pentium',
+            'dell-poweredge-r360': '1 × Xeon 6300 / E-2400 / Pentium',
+            'dell-poweredge-r660': '2 × Xeon Scalable 4e / 5e gén. (64 cœurs max)',
+            'dell-poweredge-r760': '2 × Xeon Scalable 4e / 5e gén. (64 cœurs max)',
+            'dell-poweredge-t360': '1 × Xeon 6300 (12 cœurs) / E-2400 / Pentium',
+          },
+        },
+        {
+          label: 'Mémoire max.',
+          values: {
+            'dell-poweredge-r260': '128 Go DDR5 · 4 slots',
+            'dell-poweredge-r360': '128 Go DDR5 · 4 slots',
+            'dell-poweredge-r660': '8 To DDR5 · 32 slots',
+            'dell-poweredge-r760': '8 To DDR5 · 32 slots',
+            'dell-poweredge-t360': '128 Go DDR5 · 4 slots',
+          },
+        },
+        {
+          label: 'Baies max.',
+          values: {
+            'dell-poweredge-r260': '6 × 2,5" ou 2 × 3,5"',
+            'dell-poweredge-r360': '8 × 2,5" ou 4 × 3,5"',
+            'dell-poweredge-r660': '10 × 2,5" ou 16 E3.S Gen5',
+            'dell-poweredge-r760': '24 × 2,5" ou 12 × 3,5"',
+            'dell-poweredge-t360': '8 × 3,5" ou 8 × 2,5"',
+          },
+        },
+        {
+          label: 'Capacité brute max.',
+          values: {
+            'dell-poweredge-r260': '46,08 To (2,5") · 32 To (3,5")',
+            'dell-poweredge-r360': 'Selon configuration',
+            'dell-poweredge-r660': '153,6 To (2,5") · 204,8 To (E3.S)',
+            'dell-poweredge-r760': '368,64 To (2,5") · 240 To (3,5")',
+            'dell-poweredge-t360': '128 To (3,5") · 61,44 To (2,5")',
+          },
+        },
+        {
+          label: 'PCIe',
+          values: {
+            'dell-poweredge-r260': 'Jusqu’à 2 × Gen4',
+            'dell-poweredge-r360': '2 × Gen4',
+            'dell-poweredge-r660': 'Jusqu’à 3 slots (2 × Gen5) · OCP 3.0',
+            'dell-poweredge-r760': 'Jusqu’à 4 × Gen5 + 8 × Gen4',
+            'dell-poweredge-t360': '1 × Gen5 + 3 × Gen4',
+          },
+        },
+        {
+          label: 'Réseau intégré',
+          values: {
+            'dell-poweredge-r260': '2 × 1 GbE LOM',
+            'dell-poweredge-r360': '2 × 1 GbE LOM',
+            'dell-poweredge-r660': 'OCP 3.0 (LOM 2 × 1 GbE en option)',
+            'dell-poweredge-r760': 'OCP 3.0 / PCIe selon configuration',
+            'dell-poweredge-t360': '2 × 1 GbE LOM',
+          },
+        },
+        {
+          label: 'GPU',
+          values: {
+            'dell-poweredge-r260': '—',
+            'dell-poweredge-r360': '—',
+            'dell-poweredge-r660': 'Jusqu’à 3 × 75 W simple largeur',
+            'dell-poweredge-r760': '2 × 350 W double largeur ou 6 × 75 W',
+            'dell-poweredge-t360': '1 × 60 W simple largeur',
+          },
+        },
+        {
+          label: 'Alimentation',
+          values: {
+            'dell-poweredge-r260': '450 W Pt câblée ou 700 W Ti',
+            'dell-poweredge-r360': '2 blocs redondants CA / CC',
+            'dell-poweredge-r660': 'Jusqu’à 2 × 1800 W Ti redondants',
+            'dell-poweredge-r760': '2 blocs redondants CA / CC',
+            'dell-poweredge-t360': '450 W câblée ou 600 / 700 W redondants',
+          },
+        },
+        {
+          label: 'Refroidissement',
+          values: {
+            'dell-poweredge-r260': 'Air',
+            'dell-poweredge-r360': 'Air',
+            'dell-poweredge-r660': 'Air ou liquide direct (option)',
+            'dell-poweredge-r760': 'Air ou liquide direct (option)',
+            'dell-poweredge-t360': 'Air',
+          },
+        },
+        {
+          label: 'Gestion',
+          values: {
+            'dell-poweredge-r260': 'iDRAC9',
+            'dell-poweredge-r360': 'iDRAC9',
+            'dell-poweredge-r660': 'iDRAC9',
+            'dell-poweredge-r760': 'iDRAC9',
+            'dell-poweredge-t360': 'iDRAC9',
+          },
+        },
+        {
+          label: 'Encombrement',
+          values: {
+            'dell-poweredge-r260': '42,8 × 482 × 461,14 mm (1U)',
+            'dell-poweredge-r360': '1U rack',
+            'dell-poweredge-r660': '42,8 × 482 × 809,04 mm (1U)',
+            'dell-poweredge-r760': '2U rack',
+            'dell-poweredge-t360': '382,5 × 175 × 579,72 mm (tour)',
+          },
+        },
+      ],
+    },
+    notes: [
+      'Caractéristiques issues des fiches techniques et guides techniques officiels Dell ; la configuration (processeur, mémoire, disques, alimentation, carte réseau) est définie à la commande. Confirmez le détail lors de votre demande de devis.',
+      'Les capacités maximales de stockage et de mémoire dépendent des options choisies et ne sont pas cumulables entre configurations. Le refroidissement liquide direct (R660, R760) nécessite une infrastructure dédiée.',
+      'Visuels : rendus produit officiels Dell Technologies.',
+    ],
+    source: 'https://www.dell.com/fr-fr/shop/scc/sc/servers',
+    sourceLabel: 'dell.com — Serveurs PowerEdge',
+  },
+  {
+    slug: 'hpe-proliant',
+    brandId: 'hpe',
+    brand: 'HPE',
+    name: 'HPE ProLiant Gen11',
+    shortName: 'ProLiant Gen11',
+    category: 'Serveur',
+    eyebrow: 'Collection · Serveurs',
+    tagline: 'Cinq serveurs ProLiant Gen11, du 1U compact au 2U bi-socket, pour les PME comme pour le datacenter.',
+    intro:
+      'La gamme HPE ProLiant Gen11 réunit le DL20 compact, le DL320 pour l’edge et les GPU, les DL360 et DL380 bi-socket, et la tour ML30 pour les sites sans baie.',
+    description:
+      'Toute la gamme partage HPE iLO 6 avec Intelligent Provisioning, le Silicon Root of Trust et le TPM 2.0 intégré, ainsi que le support des processeurs Intel Xeon Scalable 4e et 5e génération ou Xeon 6300 / E-2400 selon les modèles.',
+    heroImage: `${HPE}proliant-dl380-2.webp`,
+    heroImageAlt: 'HPE ProLiant DL380 Gen11 en vue trois quarts, serveur rack 2U bi-socket',
+    stage: 'slate',
+    stats: [
+      { value: '5', label: 'modèles : 4 rack et 1 tour' },
+      { value: '128 Go → 8 To', label: 'de mémoire DDR5 selon le modèle' },
+      { value: '1U → 2U', label: 'en rack, ou tour 4U' },
+      { value: 'iLO 6', label: 'gestion intégrée sur toute la gamme' },
+    ],
+    pillars: [
+      {
+        title: 'Gen11, du site au datacenter',
+        text: 'DL20 et ML30 pour les sites et les PME ; DL320 pour l’edge computing et les GPU ; DL360 et DL380 pour les charges denses et critiques.',
+      },
+      {
+        title: 'Xeon Scalable et DDR5',
+        text: 'Xeon 6300 / E-2400 sur DL20 et ML30 ; Xeon Scalable 4e et 5e génération jusqu’à 64 cœurs et 8 To de DDR5 sur DL360 et DL380.',
+      },
+      {
+        title: 'Stockage et E/S',
+        text: 'Baies SFF, LFF ou EDSFF E3.S, contrôleurs HPE MR / SR, amorçage NS204i-u, slots PCIe Gen5 et OCP 3.0 selon les modèles.',
+      },
+      {
+        title: 'iLO 6 et sécurité',
+        text: 'HPE iLO 6, Intelligent Provisioning, OneView Standard et Compute Ops Management ; TPM 2.0, Secure Boot et Silicon Root of Trust.',
+      },
+    ],
+    compare: {
+      columns: [
+        { slug: 'hpe-proliant-dl20-gen11', label: 'DL20' },
+        { slug: 'hpe-proliant-dl320-gen11', label: 'DL320' },
+        { slug: 'hpe-proliant-dl360-gen11', label: 'DL360' },
+        { slug: 'hpe-proliant-dl380-gen11', label: 'DL380' },
+        { slug: 'hpe-proliant-ml30-gen11', label: 'ML30' },
+      ],
+      rows: [
+        {
+          label: 'Positionnement',
+          values: {
+            'hpe-proliant-dl20-gen11': 'Rack 1U compact · 1 socket',
+            'hpe-proliant-dl320-gen11': 'Rack 1U · 1 socket · edge & GPU',
+            'hpe-proliant-dl360-gen11': 'Rack 1U · 2 sockets',
+            'hpe-proliant-dl380-gen11': 'Rack 2U · 2 sockets',
+            'hpe-proliant-ml30-gen11': 'Tour 4U · 1 socket',
+          },
+        },
+        {
+          label: 'Processeurs',
+          values: {
+            'hpe-proliant-dl20-gen11': '1 × Xeon 6300 / E-2400 / Pentium',
+            'hpe-proliant-dl320-gen11': '1 × Xeon Scalable 4e / 5e gén. (60 cœurs max)',
+            'hpe-proliant-dl360-gen11': '2 × Xeon Scalable 4e / 5e gén. (64 cœurs max)',
+            'hpe-proliant-dl380-gen11': '2 × Xeon Scalable 4e / 5e gén. (64 cœurs max)',
+            'hpe-proliant-ml30-gen11': '1 × Xeon 6300 (12 cœurs) / E-2400 / Pentium',
+          },
+        },
+        {
+          label: 'Mémoire max.',
+          values: {
+            'hpe-proliant-dl20-gen11': '128 Go DDR5 · 4 slots',
+            'hpe-proliant-dl320-gen11': 'Jusqu’à 2 To DDR5',
+            'hpe-proliant-dl360-gen11': '8 To DDR5 · 32 slots',
+            'hpe-proliant-dl380-gen11': '8 To DDR5 · 32 slots',
+            'hpe-proliant-ml30-gen11': '128 Go DDR5 · 4 slots',
+          },
+        },
+        {
+          label: 'Baies max.',
+          values: {
+            'hpe-proliant-dl20-gen11': '4+2 SFF ou 2 LFF',
+            'hpe-proliant-dl320-gen11': '8+2 SFF, 4 / 12 LFF ou GPU Dense',
+            'hpe-proliant-dl360-gen11': '8+2 SFF, 4 LFF ou 20 EDSFF',
+            'hpe-proliant-dl380-gen11': '24 SFF, 12 LFF ou 36 EDSFF',
+            'hpe-proliant-ml30-gen11': '4 LFF ou 8 SFF',
+          },
+        },
+        {
+          label: 'PCIe Gen5',
+          values: {
+            'hpe-proliant-dl20-gen11': '1 slot x16',
+            'hpe-proliant-dl320-gen11': '2 slots x16 FHHL',
+            'hpe-proliant-dl360-gen11': 'Jusqu’à 3 slots x16',
+            'hpe-proliant-dl380-gen11': 'Jusqu’à 8 slots',
+            'hpe-proliant-ml30-gen11': '1 slot x16',
+          },
+        },
+        {
+          label: 'OCP 3.0',
+          values: {
+            'hpe-proliant-dl20-gen11': '1 slot',
+            'hpe-proliant-dl320-gen11': '1 slot',
+            'hpe-proliant-dl360-gen11': '2 slots',
+            'hpe-proliant-dl380-gen11': '2 slots',
+            'hpe-proliant-ml30-gen11': '—',
+          },
+        },
+        {
+          label: 'Réseau intégré',
+          values: {
+            'hpe-proliant-dl20-gen11': '4 × 1 GbE (BCM5719)',
+            'hpe-proliant-dl320-gen11': '2 × 1 GbE (BCM5720)',
+            'hpe-proliant-dl360-gen11': 'Aucun (OCP ou PCIe requis)',
+            'hpe-proliant-dl380-gen11': 'Aucun (OCP ou PCIe requis)',
+            'hpe-proliant-ml30-gen11': '4 × 1 GbE (BCM5719)',
+          },
+        },
+        {
+          label: 'GPU',
+          values: {
+            'hpe-proliant-dl20-gen11': '1 × RTX A400 (option)',
+            'hpe-proliant-dl320-gen11': 'Jusqu’à 4 simple ou 2 double largeur',
+            'hpe-proliant-dl360-gen11': 'Jusqu’à 3 × NVIDIA L4',
+            'hpe-proliant-dl380-gen11': 'Jusqu’à 8 simple ou 3 double largeur',
+            'hpe-proliant-ml30-gen11': '1 × RTX A400 (option)',
+          },
+        },
+        {
+          label: 'Alimentation',
+          values: {
+            'hpe-proliant-dl20-gen11': 'Flex Slot 290 à 1000 W',
+            'hpe-proliant-dl320-gen11': '2 blocs hot-plug 1+1',
+            'hpe-proliant-dl360-gen11': 'Flex Slot 500 à 1800 W',
+            'hpe-proliant-dl380-gen11': 'Flex Slot 800 / 1000 / 1600 W redondants',
+            'hpe-proliant-ml30-gen11': 'ATX 350 W ou Flex Slot 500 à 1000 W',
+          },
+        },
+        {
+          label: 'Refroidissement',
+          values: {
+            'hpe-proliant-dl20-gen11': '3 ventilateurs non redondants',
+            'hpe-proliant-dl320-gen11': '7 ventilateurs hot-plug N+1',
+            'hpe-proliant-dl360-gen11': 'Air, boucle fermée ou liquide direct',
+            'hpe-proliant-dl380-gen11': 'Ventilateurs hot-plug redondants',
+            'hpe-proliant-ml30-gen11': '1 ventilateur non redondant',
+          },
+        },
+        {
+          label: 'Gestion',
+          values: {
+            'hpe-proliant-dl20-gen11': 'HPE iLO 6',
+            'hpe-proliant-dl320-gen11': 'HPE iLO 6',
+            'hpe-proliant-dl360-gen11': 'HPE iLO 6',
+            'hpe-proliant-dl380-gen11': 'HPE iLO 6',
+            'hpe-proliant-ml30-gen11': 'HPE iLO 6',
+          },
+        },
+        {
+          label: 'Encombrement',
+          values: {
+            'hpe-proliant-dl20-gen11': '4,32 × 43,46 × 37,84 cm (SFF)',
+            'hpe-proliant-dl320-gen11': '435 × 606 × 43 mm (L × P × H)',
+            'hpe-proliant-dl360-gen11': '4,29 × 43,46 × 75,31 cm (H × L × P)',
+            'hpe-proliant-dl380-gen11': '8,75 × 44,8 × 72,7 cm (H × L × P)',
+            'hpe-proliant-ml30-gen11': '36,83 × 17,53 × 47,50 cm (H × L × P)',
+          },
+        },
+      ],
+    },
+    notes: [
+      'Caractéristiques issues des QuickSpecs et fiches produit officielles HPE ; la configuration (processeur, mémoire, disques, alimentation, carte réseau, licences iLO / OneView) est définie à la commande. Confirmez le détail lors de votre demande de devis.',
+      'Les capacités maximales dépendent des options et châssis retenus. Les GPU et le refroidissement liquide ne sont disponibles que sur certaines configurations.',
+      'Visuels : rendus produit officiels Hewlett Packard Enterprise.',
+    ],
+    source: 'https://www.hpe.com/us/en/products/compute/proliant/',
+    sourceLabel: 'hpe.com — HPE ProLiant',
   },
 ];

@@ -35,7 +35,7 @@ export default function CompareTable({ collection, currentSlug }: CompareTablePr
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-20 w-[168px] min-w-[150px] border-b border-white/10 bg-[#101018] px-4 py-5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist sm:w-[190px] sm:px-5"
+                className="sticky left-0 z-20 w-[168px] min-w-[150px] border-b border-white/10 bg-graphite px-4 py-5 align-bottom font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist sm:w-[190px] sm:px-5"
               >
                 Modèle
               </th>

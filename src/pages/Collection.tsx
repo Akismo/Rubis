@@ -203,7 +203,11 @@ export default function CollectionPage() {
                 Comparer les modèles <span className="text-outline">côte à côte.</span>
               </>
             }
-            text="Écran, lignes SIP, connectivité, interfaces : retrouvez les différences clés entre les modèles de la gamme. Les valeurs proviennent des fiches techniques officielles."
+            text={
+              collection.category === 'Serveur'
+                ? 'Processeurs, mémoire, stockage, alimentation : retrouvez les différences clés entre les modèles de la gamme. Les valeurs proviennent des fiches techniques officielles.'
+                : 'Écran, lignes SIP, connectivité, interfaces : retrouvez les différences clés entre les modèles de la gamme. Les valeurs proviennent des fiches techniques officielles.'
+            }
           />
           <Reveal className="mt-10">
             <CompareTable collection={collection} />

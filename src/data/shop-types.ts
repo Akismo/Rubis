@@ -2,11 +2,17 @@
 /*  Boutique Rubis — types partagés des produits réels                        */
 /* -------------------------------------------------------------------------- */
 
-export type ShopBrandId = 'fanvil' | 'zycoo';
+export type ShopBrandId = 'fanvil' | 'zycoo' | 'dell' | 'hpe';
 
-export type CollectionSlug = 'fanvil-v-series' | 'zycoo-coovox-t-series';
+export type CollectionSlug =
+  | 'fanvil-v-series'
+  | 'zycoo-coovox-t-series'
+  | 'dell-poweredge'
+  | 'hpe-proliant';
 
-export type ShopCategory = 'Téléphone IP' | 'IP PBX';
+export type ShopCategory = 'Téléphone IP' | 'IP PBX' | 'Serveur';
+
+export type SolutionSlug = 'sante' | 'hotellerie' | 'education' | 'industrie';
 
 /** Ambiance de la scène studio sur laquelle le produit est présenté. */
 export type StageTheme = 'pearl' | 'slate';
@@ -104,4 +110,46 @@ export interface Collection {
   notes: string[];
   source: string;
   sourceLabel: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Solutions par secteur                                                     */
+/* -------------------------------------------------------------------------- */
+
+export interface SolutionTierItem {
+  name: string;
+  detail: string;
+  /** Slug d'un produit de la boutique, pour créer un lien vers sa fiche. */
+  product?: string;
+}
+
+export interface SolutionTier {
+  /** Numéro de la couche (« 01 »…). */
+  tier: string;
+  title: string;
+  items: SolutionTierItem[];
+}
+
+export interface ShopSolution {
+  slug: SolutionSlug;
+  name: string;
+  shortName: string;
+  sector: string;
+  eyebrow: string;
+  tagline: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
+  /** Ce que la solution apporte (bénéfices concrets, sans chiffres inventés). */
+  value: { title: string; text: string }[];
+  architectureIntro: string;
+  tiers: SolutionTier[];
+  /** Slugs des produits constructeurs de la boutique mobilisés. */
+  products: string[];
+  /** Slugs des familles de solutions du catalogue Rubis mobilisées. */
+  families: string[];
+  notes: string[];
+  source?: string;
+  sourceLabel?: string;
 }

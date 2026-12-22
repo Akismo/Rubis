@@ -43,7 +43,7 @@ function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
+    <section className="theme-dark relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
       {/* Fond : boucle 3D Blender (gemme rubis en orbite) */}
       <div aria-hidden="true" className="absolute inset-0">
         {reduce ? (
@@ -654,7 +654,7 @@ function ShopTeaser() {
                 Le matériel, <span className="text-outline">modèle par modèle.</span>
               </>
             }
-            text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil V Series et autocommutateurs Zycoo CooVox T-Series — documentés à partir des fiches officielles, avec comparatif de gamme et devis. Sans oublier les ${PRODUCTS.length} familles de solutions Rubis.`}
+            text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil, autocommutateurs Zycoo, serveurs Dell PowerEdge et HPE ProLiant — documentés à partir des fiches officielles, avec comparatif de gamme et devis. Des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis complètent le catalogue.`}
           />
           <Reveal delay={0.1} className="mt-9 flex flex-wrap gap-3.5">
             <Link to="/boutique/produits" className="btn-primary group">
@@ -684,12 +684,19 @@ function ShopTeaser() {
                 );
               })}
             </div>
+            <Link
+              to="/boutique/solutions"
+              className="group mt-5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ruby-bright transition-colors hover:text-ivory"
+            >
+              Solutions par secteur : santé, hôtellerie, éducation, industrie
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
           </Reveal>
         </div>
 
-        <div className="grid min-w-0 gap-4">
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           {SHOP_COLLECTIONS_LIST.map((collection, index) => (
-            <Reveal key={collection.slug} delay={index * 0.08} className="min-w-0">
+            <Reveal key={collection.slug} delay={index * 0.06} className="min-w-0">
               <CollectionCard collection={collection} variant="compact" />
             </Reveal>
           ))}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FileText, Search, X } from 'lucide-react';
+import { ArrowRight, FileText, Search, X } from 'lucide-react';
 import {
   CONTACT,
   EXPERTISES,
@@ -13,6 +13,7 @@ import {
   SHOP_CATEGORIES,
   SHOP_COLLECTIONS_LIST,
   SHOP_PRODUCTS,
+  SHOP_SOLUTIONS_LIST,
   getCollection,
   getShopCategoryBySlug,
   matchesShopQuery,
@@ -23,6 +24,7 @@ import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
 import CollectionCard from '../components/shop/CollectionCard';
 import ShopProductCard from '../components/shop/ShopProductCard';
+import SolutionCard from '../components/shop/SolutionCard';
 
 const normalize = (value: string) =>
   value
@@ -159,7 +161,7 @@ export default function ProductsPage() {
             Le matériel, <span className="text-ruby-gradient">modèle par modèle.</span>
           </>
         }
-        text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil V Series et autocommutateurs Zycoo CooVox T-Series — documentés à partir des fiches officielles, complétés par ${PRODUCTS.length} familles de solutions Rubis. Prix et configuration sur devis.`}
+        text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil V Series, autocommutateurs Zycoo CooVox T-Series, serveurs Dell PowerEdge et HPE ProLiant Gen11 — documentés à partir des fiches officielles, complétés par des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis. Prix et configuration sur devis.`}
       >
         <div className="flex flex-wrap gap-2.5">
           <span className="chip">{SHOP_PRODUCTS.length} produits constructeurs</span>
@@ -181,11 +183,12 @@ export default function ProductsPage() {
                   <span>Collections constructeurs</span>
                 </div>
                 <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
-                  Deux gammes, <span className="text-outline">un même écosystème.</span>
+                  Quatre gammes, <span className="text-outline">un même écosystème.</span>
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-mist">
-                  Des postes IP Fanvil aux autocommutateurs Zycoo : chaque collection réunit les modèles d’une même
-                  gamme, leurs caractéristiques officielles et un comparatif pour choisir le bon format.
+                  Des postes IP Fanvil aux autocommutateurs Zycoo, des serveurs Dell PowerEdge aux HPE ProLiant
+                  Gen11 : chaque collection réunit les modèles d’une même gamme, leurs caractéristiques officielles
+                  et un comparatif pour choisir le bon format.
                 </p>
               </div>
               <Link
@@ -447,6 +450,44 @@ export default function ProductsPage() {
                 .
               </p>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Solutions par secteur */}
+      {!hasProductFilter && !activeCat && (
+        <section id="solutions" className="scroll-mt-36 border-t border-white/[0.07] py-16 sm:py-20">
+          <div className="container-x">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div className="max-w-2xl">
+                <div className="eyebrow-dot">
+                  <span className="text-ruby">D</span>
+                  <span className="h-px w-7 bg-white/20" aria-hidden="true" />
+                  <span>Solutions par secteur</span>
+                </div>
+                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+                  Des architectures prêtes à <span className="text-ruby-gradient">adapter à votre site.</span>
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-mist">
+                  Santé, hôtellerie, éducation, industrie : découvrez comment les produits de la boutique et les
+                  familles de solutions Rubis s’assemblent, avec les produits associés à chaque solution.
+                </p>
+              </div>
+              <Link
+                to="/boutique/solutions"
+                className="inline-flex shrink-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist transition-colors hover:text-ivory"
+              >
+                Toutes les solutions
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {SHOP_SOLUTIONS_LIST.map((solution, index) => (
+                <Reveal key={solution.slug} delay={(index % 4) * 0.06} className="h-full">
+                  <SolutionCard solution={solution} variant="compact" />
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       )}

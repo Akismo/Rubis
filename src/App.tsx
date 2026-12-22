@@ -7,7 +7,8 @@ import { MessageSquare, Phone } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { CONTACT } from './data/catalog';
-import { getCollection, getShopProduct } from './data/shop';
+import { getCollection, getShopProduct, getSolution } from './data/shop';
+import { ThemeProvider } from './lib/theme';
 
 // Pages
 import HomePage from './pages/Home';
@@ -18,6 +19,8 @@ import ContactPage from './pages/Contact';
 import ProductsPage from './pages/Products';
 import ProductDetailPage from './pages/ProductDetail';
 import CollectionPage from './pages/Collection';
+import SolutionsPage from './pages/Solutions';
+import SolutionDetailPage from './pages/SolutionDetail';
 import CertificationsPage from './pages/Certifications';
 import BoutiqueLayout from './layouts/BoutiqueLayout';
 
@@ -76,6 +79,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/portfolio': 'Réalisations & scénarios — Rubis Entreprises IRT',
   '/contact': 'Contact — Rubis Entreprises IRT',
   '/boutique/produits': 'Catalogue produits — Rubis Entreprises IRT',
+  '/boutique/solutions': 'Solutions par secteur — Rubis Entreprises IRT',
   '/boutique/certifications': 'Certifications & normes — Rubis Entreprises IRT',
 };
 
@@ -98,6 +102,9 @@ const ScrollToTop = () => {
     } else if (!title && pathname.startsWith('/boutique/collections/')) {
       const collection = getCollection(segment(pathname));
       title = collection ? `${collection.name} — Rubis Entreprises IRT` : 'Collection — Rubis Entreprises IRT';
+    } else if (!title && pathname.startsWith('/boutique/solutions/')) {
+      const solution = getSolution(segment(pathname));
+      title = solution ? `${solution.name} — Rubis Entreprises IRT` : 'Solution — Rubis Entreprises IRT';
     }
     document.title = title ?? 'Rubis Entreprises IRT — Solutions technologiques & communication unifiée';
   }, [pathname]);
@@ -121,8 +128,9 @@ const ScrollToTop = () => {
 
 export default function App() {
   return (
-    <Router>
-      <ScrollToTop />
+    <ThemeProvider>
+      <Router>
+        <ScrollToTop />
       <div className="relative flex min-h-screen flex-col bg-night">
         <a
           href="#contenu"
@@ -142,6 +150,8 @@ export default function App() {
             <Route path="/boutique/produits" element={<BoutiqueLayout><ProductsPage /></BoutiqueLayout>} />
             <Route path="/boutique/produits/:slug" element={<BoutiqueLayout><ProductDetailPage /></BoutiqueLayout>} />
             <Route path="/boutique/collections/:id" element={<BoutiqueLayout><CollectionPage /></BoutiqueLayout>} />
+            <Route path="/boutique/solutions" element={<BoutiqueLayout><SolutionsPage /></BoutiqueLayout>} />
+            <Route path="/boutique/solutions/:slug" element={<BoutiqueLayout><SolutionDetailPage /></BoutiqueLayout>} />
             <Route path="/boutique/certifications" element={<BoutiqueLayout><CertificationsPage /></BoutiqueLayout>} />
             {/* Anciennes pages retirées : redirections vers les pages équivalentes */}
             <Route path="/boutique/profil" element={<Navigate to="/about" replace />} />
@@ -152,6 +162,7 @@ export default function App() {
         <Footer />
         <FloatingCTAs />
       </div>
-    </Router>
+      </Router>
+    </ThemeProvider>
   );
 }

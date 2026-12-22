@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { ArrowUpRight, ChevronDown, Menu, MessageSquare, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, MessageSquare, Moon, Phone, Sun, X } from 'lucide-react';
 import { CONTACT, MEDIA } from '../data/catalog';
+import { useTheme } from '../lib/theme';
 
 interface NavChild {
   name: string;
@@ -26,8 +27,11 @@ const NAV_LINKS: NavLink[] = [
     href: '/boutique/produits',
     dropdown: [
       { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Produits constructeurs & familles de solutions' },
+      { name: 'Solutions par secteur', href: '/boutique/solutions', hint: 'Santé, hôtellerie, éducation, industrie' },
       { name: 'Fanvil V Series', href: '/boutique/collections/fanvil-v-series', hint: 'Téléphones IP · 6 modèles' },
       { name: 'Zycoo CooVox T-Series', href: '/boutique/collections/zycoo-coovox-t-series', hint: 'Autocommutateurs IP · 5 modèles' },
+      { name: 'Dell PowerEdge', href: '/boutique/collections/dell-poweredge', hint: 'Serveurs rack & tour · 5 modèles' },
+      { name: 'HPE ProLiant Gen11', href: '/boutique/collections/hpe-proliant', hint: 'Serveurs rack & tour · 5 modèles' },
       { name: 'Certifications', href: '/boutique/certifications', hint: 'Normes & engagements' },
     ],
   },
@@ -42,6 +46,9 @@ const isLinkActive = (pathname: string, href: string) => {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const logoSrc = theme === 'light' ? MEDIA.logoRed : MEDIA.logoLight;
+  const themeActionLabel = theme === 'dark' ? 'Passer au thème jour' : 'Passer au thème nuit';
   const location = useLocation();
   const isBoutique = location.pathname.startsWith('/boutique');
   const compact = scrolled || isBoutique;
@@ -74,7 +81,9 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        compact ? 'border-b border-white/[0.07] bg-night/85 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
+        compact || theme === 'light'
+          ? 'border-b border-white/[0.07] bg-night/85 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
       }`}
     >
       <motion.div
@@ -89,15 +98,31 @@ export default function Navbar() {
             scrolled || isBoutique ? 'h-16 md:h-[72px]' : 'h-20 md:h-24'
           }`}
         >
-          <Link to="/" className="group flex shrink-0 items-center" aria-label="Rubis Entreprises IRT — Accueil">
-            <img
-              src={MEDIA.logoLight}
-              alt="Rubis Entreprises IRT"
-              width={452}
-              height={185}
-              className={`w-auto transition-all duration-500 ${compact ? 'h-8 md:h-9' : 'h-9 md:h-11'}`}
-            />
-          </Link>
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+            <Link to="/" className="group flex shrink-0 items-center" aria-label="Rubis Entreprises IRT — Accueil">
+              <img
+                src={logoSrc}
+                alt="Rubis Entreprises IRT"
+                width={452}
+                height={185}
+                className={`w-auto transition-all duration-500 ${compact ? 'h-8 md:h-9' : 'h-9 md:h-11'}`}
+              />
+            </Link>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeActionLabel}
+              title={themeActionLabel}
+              data-theme-toggle="true"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-ivory transition-all duration-300 hover:border-ruby/60 hover:bg-ruby/10 hover:text-ruby-bright active:scale-95"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => {
@@ -207,7 +232,7 @@ export default function Navbar() {
 
             <div className="container-x relative flex h-20 items-center justify-between">
               <Link to="/" onClick={() => setIsOpen(false)} aria-label="Rubis Entreprises IRT — Accueil">
-                <img src={MEDIA.logoLight} alt="Rubis Entreprises IRT" width={452} height={185} className="h-9 w-auto" />
+                <img src={logoSrc} alt="Rubis Entreprises IRT" width={452} height={185} className="h-9 w-auto" />
               </Link>
               <button
                 type="button"

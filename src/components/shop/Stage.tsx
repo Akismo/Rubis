@@ -35,7 +35,7 @@ export default function Stage({
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute bottom-[6%] left-1/2 z-[1] h-[9%] w-[54%] -translate-x-1/2 rounded-[50%] blur-xl ${
-          pearl ? 'bg-night/30' : 'bg-black/70'
+          pearl ? 'bg-[rgba(7,7,10,0.3)]' : 'bg-[rgba(0,0,0,0.7)]'
         }`}
       />
       <div

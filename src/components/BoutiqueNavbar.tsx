@@ -6,8 +6,7 @@ import { CONTACT } from '../data/catalog';
 
 const LINKS = [
   { name: 'Catalogue produits', href: '/boutique/produits' },
-  { name: 'Fanvil V Series', href: '/boutique/collections/fanvil-v-series' },
-  { name: 'Zycoo CooVox T-Series', href: '/boutique/collections/zycoo-coovox-t-series' },
+  { name: 'Solutions', href: '/boutique/solutions' },
   { name: 'Certifications', href: '/boutique/certifications' },
 ];
 
@@ -22,8 +21,16 @@ export default function BoutiqueNavbar() {
     setQuery(params.get('q') ?? '');
   }, [params, location.pathname]);
 
-  const isActive = (href: string) =>
-    location.pathname === href || location.pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href === '/boutique/produits') {
+      return (
+        location.pathname === href ||
+        location.pathname.startsWith('/boutique/produits/') ||
+        location.pathname.startsWith('/boutique/collections/')
+      );
+    }
+    return location.pathname === href || location.pathname.startsWith(`${href}/`);
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
