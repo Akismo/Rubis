@@ -245,7 +245,8 @@ export default function ShopProductDetail({ product }: ShopProductDetailProps) {
                 className="btn-outline !px-5 !py-3 !text-[11px]"
               >
                 <FileText className="h-4 w-4 text-ruby" aria-hidden="true" />
-                Fiche officielle {product.brand} (PDF)
+                Fiche officielle {product.brand}
+                {product.datasheet.toLowerCase().endsWith('.pdf') ? ' (PDF)' : ''}
               </a>
             </div>
           </div>

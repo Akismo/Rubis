@@ -67,9 +67,6 @@ export default function AboutPage() {
                 <blockquote className="mt-3 font-display text-xl font-semibold leading-snug text-ivory sm:text-2xl">
                   Des solutions sur mesure et un service personnalisé, adaptés à vos besoins comme à votre budget.
                 </blockquote>
-                <figcaption className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
-                  Extrait du catalogue Rubis Entreprises IRT
-                </figcaption>
               </figure>
             </Reveal>
           </div>
@@ -234,12 +231,9 @@ export default function AboutPage() {
             <ul className="mt-9 space-y-6">
               {ATTOUTS.map((atout) => (
                 <Reveal key={atout.index}>
-                  <li className="flex gap-4 border-b border-white/[0.08] pb-6">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ruby">{atout.index}</span>
-                    <div>
-                      <h3 className="font-display text-lg font-bold">{atout.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-mist">{atout.text}</p>
-                    </div>
+                  <li className="border-b border-white/[0.08] pb-6">
+                    <h3 className="font-display text-lg font-bold">{atout.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-mist">{atout.text}</p>
                   </li>
                 </Reveal>
               ))}

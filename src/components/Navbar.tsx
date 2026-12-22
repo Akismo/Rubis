@@ -29,6 +29,8 @@ const NAV_LINKS: NavLink[] = [
       { name: 'Catalogue produits', href: '/boutique/produits', hint: 'Produits constructeurs & familles de solutions' },
       { name: 'Solutions par secteur', href: '/boutique/solutions', hint: 'Santé, hôtellerie, éducation, industrie' },
       { name: 'Fanvil V Series', href: '/boutique/collections/fanvil-v-series', hint: 'Téléphones IP · 6 modèles' },
+      { name: 'Fanvil Medical Solution', href: '/boutique/collections/fanvil-medical', hint: 'Appel infirmière & soins · 8 produits' },
+      { name: 'Fanvil Educational Solution', href: '/boutique/collections/fanvil-education', hint: 'Interphonie, diffusion & campus · 8 produits' },
       { name: 'Zycoo CooVox T-Series', href: '/boutique/collections/zycoo-coovox-t-series', hint: 'Autocommutateurs IP · 5 modèles' },
       { name: 'Dell PowerEdge', href: '/boutique/collections/dell-poweredge', hint: 'Serveurs rack & tour · 5 modèles' },
       { name: 'HPE ProLiant Gen11', href: '/boutique/collections/hpe-proliant', hint: 'Serveurs rack & tour · 5 modèles' },

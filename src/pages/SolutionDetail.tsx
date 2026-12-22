@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Info, MessageSquare } from 'lucide-react';
-import { getProduct } from '../data/catalog';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Info, MessageSquare } from 'lucide-react';
 import {
   SHOP_SOLUTIONS_LIST,
   getShopProduct,
@@ -13,7 +12,7 @@ import SectionHeading from '../components/SectionHeading';
 import ShopProductCard from '../components/shop/ShopProductCard';
 import SolutionCard from '../components/shop/SolutionCard';
 
-/** Page d'une solution sectorielle : bénéfices, architecture type, produits mobilisés. */
+/** Page d'une solution sectorielle, calquée sur la page solution officielle du constructeur. */
 export default function SolutionDetailPage() {
   const { slug } = useParams();
   const solution = getSolution(slug);
@@ -43,10 +42,8 @@ export default function SolutionDetailPage() {
   const products = solution.products
     .map((productSlug) => getShopProduct(productSlug))
     .filter((product): product is NonNullable<typeof product> => Boolean(product));
-  const families = solution.families
-    .map((familySlug) => getProduct(familySlug))
-    .filter((family): family is NonNullable<typeof family> => Boolean(family));
   const otherSolutions = SHOP_SOLUTIONS_LIST.filter((item) => item.slug !== solution.slug);
+  const { topology, scenario, board, brochure } = solution;
 
   return (
     <>
@@ -67,7 +64,7 @@ export default function SolutionDetailPage() {
         </div>
       </div>
 
-      {/* Héro */}
+      {/* Présentation */}
       <section className="relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14">
         <div
           aria-hidden="true"
@@ -84,10 +81,12 @@ export default function SolutionDetailPage() {
             <p className="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{solution.intro}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#produits" className="btn-primary group">
-                Voir les {products.length} produits
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </a>
+              {products.length > 0 && (
+                <a href="#produits" className="btn-primary group">
+                  Voir les {products.length} produits
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </a>
+              )}
               <Link to={`/contact?solution=${solution.slug}`} className="btn-outline">
                 Demander un devis
               </Link>
@@ -107,12 +106,8 @@ export default function SolutionDetailPage() {
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-carbon">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={solution.image} alt={solution.imageAlt} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/15 to-transparent" />
-                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-night/75 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ruby" aria-hidden="true" />
-                  {solution.shortName}
-                </span>
-                <span className="absolute bottom-5 left-5 right-5 text-[12px] text-ivory/75">{solution.sector}</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
+                <span className="absolute bottom-5 left-5 right-5 text-[12px] text-ivory/80">{solution.sector}</span>
               </div>
             </div>
             <p className="mt-3 text-[12px] leading-relaxed text-mist/70">{solution.imageCredit}</p>
@@ -120,131 +115,143 @@ export default function SolutionDetailPage() {
         </div>
       </section>
 
-      {/* Bénéfices */}
-      <section className="border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
-        <div className="container-x">
-          <SectionHeading
-            kicker="Bénéfices"
-            title={
-              <>
-                Ce que ça change, <span className="text-outline">au quotidien.</span>
-              </>
-            }
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {solution.value.map((item, index) => (
-              <Reveal key={item.title} delay={(index % 4) * 0.06} className="h-full">
-                <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-night/60 p-6">
-                  <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-ruby">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-mist">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Architecture type */}
-      <section id="architecture" className="scroll-mt-36 py-20 sm:py-24">
-        <div className="container-x">
-          <SectionHeading
-            kicker="Architecture type"
-            title={
-              <>
-                Du poste au serveur, <span className="text-ruby-gradient">couche par couche.</span>
-              </>
-            }
-            text={solution.architectureIntro}
-          />
-
-          <ol className="mt-12 space-y-6">
-            {solution.tiers.map((tier, tierIndex) => (
-              <Reveal key={tier.tier} delay={tierIndex * 0.05}>
-                <li className="relative grid gap-4 sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-6">
-                  <div className="flex items-center gap-3 sm:flex-col sm:items-center">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ruby/50 bg-ruby/15 font-mono text-[11px] font-medium tracking-[0.08em] text-ruby-bright">
-                      {tier.tier}
+      {/* Valeur de la solution */}
+      {solution.value.length > 0 && (
+        <section className="border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
+          <div className="container-x">
+            <SectionHeading
+              kicker="Valeur de la solution"
+              title={
+                <>
+                  Ce que la solution apporte, <span className="text-outline">au quotidien.</span>
+                </>
+              }
+            />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {solution.value.map((item, index) => (
+                <Reveal key={item.title} delay={(index % 3) * 0.06} className="h-full">
+                  <article className="flex h-full gap-4 rounded-2xl border border-white/10 bg-night/60 p-6">
+                    <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-ruby">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    {tierIndex < solution.tiers.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="hidden h-full w-px flex-1 bg-gradient-to-b from-ruby/45 to-white/10 sm:block"
-                      />
-                    )}
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist sm:hidden">
-                      {tier.title}
-                    </span>
-                  </div>
-
-                  <div className="min-w-0 rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-5 sm:p-6">
-                    <h3 className="hidden font-display text-xl font-bold tracking-[-0.015em] text-ivory sm:block">
-                      {tier.title}
-                    </h3>
-                    <div className="grid gap-4 sm:mt-5 md:grid-cols-3">
-                      {tier.items.map((item) => {
-                        const linkedProduct = item.product ? getShopProduct(item.product) : undefined;
-                        const body = (
-                          <>
-                            <span className="flex items-start justify-between gap-3">
-                              <span className="font-display text-[15px] font-semibold leading-snug text-ivory">
-                                {item.name}
-                              </span>
-                              {linkedProduct && (
-                                <ArrowUpRight
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-ruby transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                  aria-hidden="true"
-                                />
-                              )}
-                            </span>
-                            <span className="mt-1.5 block text-[13px] leading-relaxed text-mist">{item.detail}</span>
-                            {linkedProduct && (
-                              <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.14em] text-ruby-bright">
-                                Voir la fiche {linkedProduct.model}
-                              </span>
-                            )}
-                          </>
-                        );
-
-                        return linkedProduct ? (
-                          <Link
-                            key={item.name}
-                            to={`/boutique/produits/${linkedProduct.slug}`}
-                            className="group block rounded-2xl border border-white/10 bg-night/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-ruby/45"
-                          >
-                            {body}
-                          </Link>
-                        ) : (
-                          <div key={item.name} className="rounded-2xl border border-white/10 bg-night/60 p-4">
-                            {body}
-                          </div>
-                        );
-                      })}
+                    <div className="min-w-0">
+                      <h3 className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-mist">{item.text}</p>
                     </div>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-      {/* Produits de cette solution */}
-      <section id="produits" className="scroll-mt-36 border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
+      {/* Schéma de topologie */}
+      {topology && (
+        <section id="topologie" className="scroll-mt-36 py-20 sm:py-24">
+          <div className="container-x">
+            <SectionHeading
+              kicker="Schéma de topologie"
+              title={
+                <>
+                  L’architecture, <span className="text-ruby-gradient">d’un coup d’œil.</span>
+                </>
+              }
+            />
+            <Reveal className="mt-10">
+              <figure>
+                <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white p-3 shadow-[0_30px_80px_-50px_rgba(0,0,0,0.8)] sm:p-5">
+                  <img src={topology.src} alt={topology.alt} loading="lazy" className="h-auto w-full rounded-2xl" />
+                </div>
+                {topology.caption && (
+                  <figcaption className="mt-4 max-w-3xl text-[13px] leading-relaxed text-mist">
+                    {topology.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* Scénario d'application */}
+      {scenario && (
+        <section className="border-y border-white/[0.07] bg-carbon py-20 sm:py-24">
+          <div className="container-x">
+            <SectionHeading
+              kicker="Scénario d'application"
+              title={
+                <>
+                  La solution <span className="text-outline">en situation.</span>
+                </>
+              }
+            />
+            <Reveal className="mt-10">
+              <figure>
+                <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white p-3 shadow-[0_30px_80px_-50px_rgba(0,0,0,0.8)] sm:p-5">
+                  <img src={scenario.src} alt={scenario.alt} loading="lazy" className="h-auto w-full rounded-2xl" />
+                </div>
+                {scenario.caption && (
+                  <figcaption className="mt-4 max-w-3xl text-[13px] leading-relaxed text-mist">
+                    {scenario.caption}
+                  </figcaption>
+                )}
+              </figure>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* Planches originales (solutions présentées en images) */}
+      {board && board.length > 0 && (
+        <section className="border-b border-white/[0.07] bg-carbon py-20 sm:py-24">
+          <div className="container-x">
+            <SectionHeading
+              kicker="La solution en images"
+              title={
+                <>
+                  La présentation <span className="text-ruby-gradient">officielle.</span>
+                </>
+              }
+              text="Les planches de présentation originales du constructeur, reproduites telles quelles."
+            />
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {board.map((item, index) => (
+                <Reveal key={item.src} delay={(index % 2) * 0.06} className="h-full">
+                  <figure className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-night/60">
+                    <div className="bg-white p-2">
+                      <img src={item.src} alt={item.alt} loading="lazy" className="h-auto w-full rounded-xl" />
+                    </div>
+                    {item.caption && (
+                      <figcaption className="border-t border-white/10 px-5 py-4 text-[13px] leading-relaxed text-mist">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Produits associés */}
+      <section
+        id="produits"
+        className={`scroll-mt-36 py-20 sm:py-24 ${solution.value.length === 0 && !board ? 'border-t border-white/[0.07] bg-carbon' : ''}`}
+      >
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <SectionHeading
-              kicker="Produits de cette solution"
+              kicker="Produits associés"
               title={
                 <>
-                  Le matériel, <span className="text-ruby-gradient">modèle par modèle.</span>
+                  Les produits <span className="text-ruby-gradient">de cette solution.</span>
                 </>
               }
-              text="Les produits constructeurs mobilisés dans cette architecture. Chaque fiche détaille les caractéristiques officielles, le comparatif de gamme et le devis."
+              text="Chaque produit dispose de sa fiche dédiée : caractéristiques officielles, galerie, solutions associées et devis."
             />
             <Link
               to="/boutique/produits"
@@ -262,31 +269,11 @@ export default function SolutionDetailPage() {
               </Reveal>
             ))}
           </div>
-
-          {families.length > 0 && (
-            <div className="mt-10 rounded-[1.5rem] border border-white/10 bg-night/60 p-6 sm:p-7">
-              <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-ivory">
-                Familles de solutions Rubis mobilisées
-              </h3>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {families.map((family) => (
-                  <Link
-                    key={family.slug}
-                    to={`/boutique/produits/${family.slug}`}
-                    className="chip !py-2 transition-colors duration-300 hover:border-ruby/50 hover:text-ivory"
-                  >
-                    {family.name}
-                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
       {/* Notes & source */}
-      <section className="py-16 sm:py-20">
+      <section className="border-t border-white/[0.07] bg-carbon py-16 sm:py-20">
         <div className="container-x grid gap-5 lg:grid-cols-[1.45fr_0.55fr]">
           <Reveal>
             <div className="h-full rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
@@ -304,24 +291,33 @@ export default function SolutionDetailPage() {
           <Reveal delay={0.08}>
             <div className="flex h-full flex-col rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-6 sm:p-8">
               {solution.source ? (
-                <>
-                  <a
-                    href={solution.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
-                  >
-                    {solution.sourceLabel}
-                    <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-ruby transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </>
+                <a
+                  href={solution.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-start gap-2 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory transition-colors hover:text-ruby-bright"
+                >
+                  {solution.sourceLabel}
+                  <ArrowUpRight
+                    className="mt-1 h-4 w-4 shrink-0 text-ruby transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               ) : (
                 <p className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-ivory">
                   Une architecture adaptée à votre site
                 </p>
+              )}
+              {brochure && (
+                <a
+                  href={brochure.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline mt-4 w-full !justify-start !px-4 !py-3 !text-[11px]"
+                >
+                  <FileText className="h-4 w-4 text-ruby" aria-hidden="true" />
+                  {brochure.label}
+                </a>
               )}
               <p className="mt-4 text-sm leading-relaxed text-mist">
                 Prix, disponibilité et configuration établis sur devis selon votre contexte.
@@ -340,7 +336,7 @@ export default function SolutionDetailPage() {
 
       {/* Autres solutions */}
       {otherSolutions.length > 0 && (
-        <section className="border-t border-white/[0.07] bg-carbon py-16 sm:py-20">
+        <section className="py-16 sm:py-20">
           <div className="container-x">
             <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
               Autres <span className="text-outline">solutions.</span>

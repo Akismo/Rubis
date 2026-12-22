@@ -60,10 +60,10 @@ npm run lint     # vérification TypeScript (tsc --noEmit)
 | `/portfolio` | Scénarios & cas d’application (profils, enjeux, réponses) — sans fausses références clients |
 | `/contact` | Coordonnées réelles, formulaire e-mail / WhatsApp prérempli, carte Google Maps |
 | `/boutique/produits` | Boutique : collections constructeurs, produits réels filtrables (`?type=`, `?collection=`, `?q=`), familles de solutions (`?cat=`, `?q=`) et solutions par secteur |
-| `/boutique/collections/:id` | Collection constructeur (`fanvil-v-series`, `zycoo-coovox-t-series`, `dell-poweredge`, `hpe-proliant`) : gamme, points forts, comparatif, modules, applications, sources |
+| `/boutique/collections/:id` | Collection constructeur (`fanvil-v-series`, `zycoo-coovox-t-series`, `dell-poweredge`, `hpe-proliant`, `fanvil-medical`, `fanvil-education`) : gamme, points forts, comparatif, modules, applications, sources |
 | `/boutique/produits/:slug` | Fiche produit constructeur (galerie studio, chiffres clés, caractéristiques, comparatif de gamme, solutions associées, devis) ou fiche d’une famille de solutions |
 | `/boutique/solutions` | Solutions par secteur : santé, hôtellerie, éducation, industrie (bénéfices, architecture type, produits mobilisés) |
-| `/boutique/solutions/:slug` | Détail d’une solution sectorielle : bénéfices, architecture en 4 couches, produits de la solution, familles Rubis, devis |
+| `/boutique/solutions/:slug` | Détail d’une solution sectorielle, calqué sur la page solution officielle Fanvil : présentation, valeur de la solution, schéma de topologie, scénario d’application (ou planches originales), produits associés (tous liés à leur fiche produit), devis |
 | `/boutique/certifications` | Repères qualité & normes cités au catalogue, justificatifs sur demande |
 
 Anciennes routes retirées, redirigées automatiquement : `/boutique` → `/boutique/produits`,
@@ -86,8 +86,10 @@ La couche « produits réels » de la boutique vit dans des fichiers dédiés :
 - [`src/data/shop-zycoo.ts`](src/data/shop-zycoo.ts) — 5 autocommutateurs IP Zycoo CooVox T-Series (T100, T100-S, T100-A4, T200, T600) ;
 - [`src/data/shop-dell.ts`](src/data/shop-dell.ts) — 5 serveurs Dell PowerEdge (R260, R360, R660, R760, T360) ;
 - [`src/data/shop-hpe.ts`](src/data/shop-hpe.ts) — 5 serveurs HPE ProLiant Gen11 (DL20, DL320, DL360, DL380, ML30) ;
-- [`src/data/shop-collections.ts`](src/data/shop-collections.ts) — les 4 collections constructeurs (comparatifs, modules, applications, notes) ;
-- [`src/data/shop-solutions.ts`](src/data/shop-solutions.ts) — les 4 solutions par secteur (bénéfices, architecture type, produits et familles mobilisés) ;
+- [`src/data/shop-fanvil-medical.ts`](src/data/shop-fanvil-medical.ts) — 8 équipements Fanvil Medical Solution (A320i, Y501/Y501-Y, X305, CL-01, CMD-01, KT10/KT20, KT30, KT31) ;
+- [`src/data/shop-fanvil-education.ts`](src/data/shop-fanvil-education.ts) — 8 produits Fanvil Educational Solution (i16V, PA2S, A212, A12, A233, i67, Broadcast & Intercom, LINKVIL W712) ;
+- [`src/data/shop-collections.ts`](src/data/shop-collections.ts) — les 6 collections constructeurs (comparatifs, modules, applications, notes) ;
+- [`src/data/shop-solutions.ts`](src/data/shop-solutions.ts) — les 4 solutions par secteur (textes traduits en français d’après les pages solution Fanvil, visuels officiels, produits associés) ;
 - [`src/data/shop.ts`](src/data/shop.ts) — agrégat `SHOP_PRODUCTS` / `SHOP_SOLUTIONS_LIST`, filtres, recherche et liens de devis.
 
 Chaque caractéristique provient des fiches techniques officielles des constructeurs (PDF Fanvil, ZYCOO V5,
@@ -156,10 +158,20 @@ place de la vidéo.
 
 | Fichier | Sujet | Source |
 | --- | --- | --- |
-| `solutions/sante.jpg` | Équipe soignante à l’accueil d’un établissement de santé | [Pexels #6129159](https://www.pexels.com/photo/a-doctor-and-nurses-having-conversation-6129159/) |
 | `solutions/hotellerie.jpg` | Hall et réception d’un hôtel | [Pexels #14025913](https://www.pexels.com/photo/reception-desk-in-hotel-lobby-14025913/) |
-| `solutions/education.jpg` | Étudiants dans un amphithéâtre universitaire | [Pexels #31367512](https://www.pexels.com/photo/university-lecture-hall-with-diverse-students-31367512/) |
 | `solutions/industrie.jpg` | Entrepôt logistique avec rayonnages et postes de travail | [Pexels #40382472](https://www.pexels.com/photo/modern-warehouse-with-workers-and-shelving-systems-40382472/) |
+
+### Visuels des solutions Fanvil (documentation officielle)
+
+| Dossier | Contenu | Source |
+| --- | --- | --- |
+| `solutions/medical/` | Photo d’introduction, schéma de topologie et scénario d’application | [Fanvil — Medical Solution](https://fanvil.com/solution/MedicalSolution.html) |
+| `solutions/education/` | Illustration d’introduction, schéma de topologie et scénario d’application | [Fanvil — Educational Solution](https://www.fanvil.com/solution/Educational.html) |
+| `solutions/hotellerie/board-{1..8}.webp` | Planches de présentation originales de la solution hôtelière | [Fanvil — Hotel Solution](https://fanvil.com/solution/Hotel.html) |
+| `solutions/industrie/board-{1..7}.webp` | Planches de présentation originales de la solution industrielle | [Fanvil — Industrial Solution](https://fanvil.com/solution/IndustrialSolution.html) |
+
+Les pages solutions affichent ces visuels officiels tels quels (libellés d’origine en anglais) ; les textes de la page
+sont traduits en français. Marques, visuels et schémas appartiennent à leurs constructeurs respectifs.
 
 Les photographies d’illustration (générales et sectorielles) sont utilisées à titre d’illustration sous la licence Pexels
 (<https://www.pexels.com/license/>). Si l’entreprise souhaite les remplacer par ses propres photos,
@@ -169,7 +181,7 @@ il suffit de déposer les nouveaux fichiers sous le même nom dans `public/media
 
 | Dossier | Contenu | Source |
 | --- | --- | --- |
-| `public/media/produits/fanvil/` | 24 rendus produit détourés (WebP) : V60P, V61G, V64, V65, V66, V66 Pro | Fiches techniques et pages officielles [Fanvil V Series](https://fanvil.com/products/p1/v%20series%20ip%20phone/index.html) |
+| `public/media/produits/fanvil/` | 54 rendus produit détourés (WebP) : V60P, V61G, V64, V65, V66, V66 Pro + 8 équipements Medical Solution + 8 produits Educational Solution | Fiches techniques et pages produit officielles [Fanvil](https://www.fanvil.com/) |
 | `public/media/produits/zycoo/` | 16 visuels détourés (WebP) : T100, T100-S, T100-A4, T200, T600 (face / arrière), modules FXO-200, FXS-200, 1PRI, CooTeam, Operator Panel, gamme T-Series | [ZYCOO CooVox](https://www.zycoo.com/coovox/) et fiches techniques V5 |
 | `public/media/produits/dell/` | 11 rendus produit détourés (WebP) : PowerEdge R260, R360, R660, R760, T360 | Pages produit et médiathèque officielles [Dell PowerEdge](https://www.dell.com/fr-fr/shop/scc/sc/servers) |
 | `public/media/produits/hpe/` | 10 rendus produit détourés (WebP) : ProLiant DL20, DL320, DL360, DL380, ML30 Gen11 | Médiathèque produit officielle [HPE ProLiant](https://www.hpe.com/us/en/products/compute/proliant/) |

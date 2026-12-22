@@ -381,13 +381,7 @@ function ExpertiseRow({ expertise, index }: { expertise: Expertise; index: numbe
       </Reveal>
 
       <Reveal delay={0.08} className={reversed ? 'lg:order-1' : ''}>
-        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
-          <span className="text-ruby">{expertise.index}</span>
-          <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-          <span>Domaine d’expertise</span>
-        </div>
-
-        <h3 className="mt-4 font-display text-3xl font-bold leading-[1.02] tracking-[-0.025em] sm:text-4xl lg:text-[2.9rem]">
+        <h3 className="font-display text-3xl font-bold leading-[1.02] tracking-[-0.025em] sm:text-4xl lg:text-[2.9rem]">
           {expertise.title}
         </h3>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mist sm:text-base">{expertise.description}</p>
@@ -562,9 +556,8 @@ function Strengths() {
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-ruby transition-colors duration-500 group-hover:border-ruby/50 group-hover:bg-ruby group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist/70">{atout.index}</span>
                   </div>
-                  <h3 className="mt-8 font-display text-xl font-bold tracking-[-0.01em]">{atout.title}</h3>
+                  <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.01em]">{atout.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-mist">{atout.text}</p>
                 </SpotlightCard>
               </Reveal>
@@ -642,7 +635,7 @@ function ShopTeaser() {
                 Le matériel, <span className="text-outline">modèle par modèle.</span>
               </>
             }
-            text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil, autocommutateurs Zycoo, serveurs Dell PowerEdge et HPE ProLiant — documentés à partir des fiches officielles, avec comparatif de gamme et devis. Des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis complètent le catalogue.`}
+            text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil, équipements santé et éducation Fanvil, autocommutateurs Zycoo, serveurs Dell PowerEdge et HPE ProLiant — documentés à partir des fiches officielles, avec comparatif de gamme et devis. Des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis complètent le catalogue.`}
           />
           <Reveal delay={0.1} className="mt-9 flex flex-wrap gap-3.5">
             <Link to="/boutique/produits" className="btn-primary group">
@@ -655,8 +648,7 @@ function ShopTeaser() {
             </a>
           </Reveal>
           <Reveal delay={0.16} className="mt-8">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70">Familles de solutions</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {EXPERTISES.map((expertise) => {
                 const count = PRODUCTS.filter((p) => p.expertise === expertise.id).length;
                 return (

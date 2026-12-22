@@ -70,12 +70,7 @@ export default function ServicesPage() {
               {/* En-tête de l'expertise */}
               <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-16">
                 <Reveal>
-                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
-                    <span className="text-ruby">{expertise.index}</span>
-                    <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-                    <span>Domaine d’expertise</span>
-                  </div>
-                  <h2 className="mt-4 font-display text-[2.1rem] font-bold leading-[1] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
+                  <h2 className="font-display text-[2.1rem] font-bold leading-[1] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
                     {expertise.title}
                   </h2>
                 </Reveal>

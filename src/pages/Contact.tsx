@@ -65,7 +65,13 @@ export default function ContactPage() {
   const [telephone, setTelephone] = useState('');
   const [expertise, setExpertise] = useState<string>(
     familyProduct?.expertise ??
-      (shopProduct ? (shopProduct.category === 'Serveur' ? 'informatique' : 'telephonie') : '')
+      (shopProduct
+        ? shopProduct.category === 'Serveur'
+          ? 'informatique'
+          : shopProduct.category === 'Solution métier'
+            ? ''
+            : 'telephonie'
+        : '')
   );
   const [message, setMessage] = useState(
     shopProduct

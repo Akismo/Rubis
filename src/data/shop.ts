@@ -1,5 +1,7 @@
 import { CONTACT } from './catalog';
 import { DELL_PRODUCTS } from './shop-dell';
+import { FANVIL_EDUCATION_PRODUCTS } from './shop-fanvil-education';
+import { FANVIL_MEDICAL_PRODUCTS } from './shop-fanvil-medical';
 import { FANVIL_PHOTO_NOTE, FANVIL_PRODUCTS } from './shop-fanvil';
 import { HPE_PRODUCTS } from './shop-hpe';
 import { SHOP_COLLECTIONS } from './shop-collections';
@@ -20,6 +22,8 @@ import type {
 
 export const SHOP_PRODUCTS: ShopProduct[] = [
   ...FANVIL_PRODUCTS,
+  ...FANVIL_MEDICAL_PRODUCTS,
+  ...FANVIL_EDUCATION_PRODUCTS,
   ...ZYCOO_PRODUCTS,
   ...DELL_PRODUCTS,
   ...HPE_PRODUCTS,
@@ -79,6 +83,7 @@ export const SHOP_CATEGORIES: ShopCategoryInfo[] = [
   { id: 'Téléphone IP', slug: 'telephone-ip', label: 'Téléphone IP', plural: 'Téléphones IP' },
   { id: 'IP PBX', slug: 'ip-pbx', label: 'IP PBX', plural: 'Autocommutateurs IP' },
   { id: 'Serveur', slug: 'serveur', label: 'Serveur', plural: 'Serveurs' },
+  { id: 'Solution métier', slug: 'solutions-metiers', label: 'Solution métier', plural: 'Solutions métiers' },
 ];
 
 /* -------------------------------------------------------------------------- */

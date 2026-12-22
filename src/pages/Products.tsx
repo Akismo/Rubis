@@ -161,7 +161,7 @@ export default function ProductsPage() {
             Le matériel, <span className="text-ruby-gradient">modèle par modèle.</span>
           </>
         }
-        text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP Fanvil V Series, autocommutateurs Zycoo CooVox T-Series, serveurs Dell PowerEdge et HPE ProLiant Gen11 — documentés à partir des fiches officielles, complétés par des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis. Prix et configuration sur devis.`}
+        text={`${SHOP_PRODUCTS.length} produits constructeurs — téléphones IP et solutions santé / éducation Fanvil, autocommutateurs Zycoo CooVox T-Series, serveurs Dell PowerEdge et HPE ProLiant Gen11 — documentés à partir des fiches officielles, complétés par des solutions par secteur et ${PRODUCTS.length} familles de solutions Rubis. Prix et configuration sur devis.`}
       >
         <div className="flex flex-wrap gap-2.5">
           <span className="chip">{SHOP_PRODUCTS.length} produits constructeurs</span>
@@ -178,7 +178,7 @@ export default function ProductsPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <h2 className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
-                  Quatre gammes, <span className="text-outline">un même écosystème.</span>
+                  Six gammes, <span className="text-outline">un même écosystème.</span>
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-mist">
                   Des postes IP Fanvil aux autocommutateurs Zycoo, des serveurs Dell PowerEdge aux HPE ProLiant

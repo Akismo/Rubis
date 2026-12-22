@@ -8,9 +8,11 @@ export type CollectionSlug =
   | 'fanvil-v-series'
   | 'zycoo-coovox-t-series'
   | 'dell-poweredge'
-  | 'hpe-proliant';
+  | 'hpe-proliant'
+  | 'fanvil-medical'
+  | 'fanvil-education';
 
-export type ShopCategory = 'Téléphone IP' | 'IP PBX' | 'Serveur';
+export type ShopCategory = 'Téléphone IP' | 'IP PBX' | 'Serveur' | 'Solution métier';
 
 export type SolutionSlug = 'sante' | 'hotellerie' | 'education' | 'industrie';
 
@@ -116,18 +118,10 @@ export interface Collection {
 /*  Solutions par secteur                                                     */
 /* -------------------------------------------------------------------------- */
 
-export interface SolutionTierItem {
-  name: string;
-  detail: string;
-  /** Slug d'un produit de la boutique, pour créer un lien vers sa fiche. */
-  product?: string;
-}
-
-export interface SolutionTier {
-  /** Numéro de la couche (« 01 »…). */
-  tier: string;
-  title: string;
-  items: SolutionTierItem[];
+export interface SolutionFigure {
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface ShopSolution {
@@ -141,14 +135,18 @@ export interface ShopSolution {
   image: string;
   imageAlt: string;
   imageCredit: string;
-  /** Ce que la solution apporte (bénéfices concrets, sans chiffres inventés). */
+  /** Valeur de la solution (bénéfices concrets, sans chiffres inventés). */
   value: { title: string; text: string }[];
-  architectureIntro: string;
-  tiers: SolutionTier[];
+  /** Schéma de topologie officiel du constructeur. */
+  topology?: SolutionFigure;
+  /** Scénario d'application officiel du constructeur. */
+  scenario?: SolutionFigure;
+  /** Planches de présentation originales (solutions sans texte source). */
+  board?: SolutionFigure[];
+  /** Brochure PDF officielle de la solution. */
+  brochure?: { href: string; label: string };
   /** Slugs des produits constructeurs de la boutique mobilisés. */
   products: string[];
-  /** Slugs des familles de solutions du catalogue Rubis mobilisées. */
-  families: string[];
   notes: string[];
   source?: string;
   sourceLabel?: string;

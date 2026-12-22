@@ -1,141 +1,83 @@
 import type { ShopSolution } from './shop-types';
 
 /* -------------------------------------------------------------------------- */
-/*  Solutions par secteur — architectures types autour des produits boutique  */
-/*  Aucune référence client ni chiffre inventé : descriptions d'architecture. */
+/*  Solutions par secteur — textes traduits en français d'après les pages     */
+/*  solution officielles Fanvil (Medical, Hotel, Educational, Industrial).    */
 /* -------------------------------------------------------------------------- */
 
 const PEXELS_NOTE =
   'Photo d’illustration (Pexels) — ne représente pas un chantier réalisé par Rubis Entreprises IRT.';
+const FANVIL_VISUALS = 'Visuels et schémas : documentation officielle Fanvil.';
+
+const board = (folder: string, file: string, alt: string, caption: string) => ({
+  src: `/media/solutions/${folder}/${file}`,
+  alt,
+  caption,
+});
 
 export const SHOP_SOLUTIONS: ShopSolution[] = [
   {
     slug: 'sante',
     name: 'Santé & établissements de soins',
     shortName: 'Santé',
-    sector: 'Cliniques, hôpitaux, cabinets',
+    sector: 'Cliniques, hôpitaux, maisons de retraite',
     eyebrow: 'Solution · Santé',
-    tagline: 'Une téléphonie fiable pour l’accueil, les soins et les urgences.',
+    tagline: 'Appel infirmière et interphonie : des soins plus réactifs, une information claire.',
     intro:
-      "Relier l’accueil, les services de soins, l’administration et les sites annexes sur un même système de communication : postes IP Fanvil, autocommutateur Zycoo CooVox et serveurs Dell PowerEdge ou HPE ProLiant.",
-    image: '/media/solutions/sante.jpg',
-    imageAlt: 'Équipe soignante à l’accueil d’un établissement de santé, photo d’illustration',
-    imageCredit: PEXELS_NOTE,
+      'Le système d’appel infirmière Fanvil repose sur les protocoles IP et SIP et s’adresse aux maisons de retraite, cliniques, résidences assistées et hôpitaux. Il réunit un système d’appel d’urgence et une interphonie infirmière pour faciliter le quotidien des résidents, des soignants et des patients.',
+    image: '/media/solutions/medical/hero.jpg',
+    imageAlt: 'Équipe soignante dans un établissement de santé, visuel officiel Fanvil',
+    imageCredit: FANVIL_VISUALS,
     value: [
       {
-        title: 'Accueil et standard joignables',
-        text: 'Réception, renvois et files d’attente pour orienter les appels vers le bon service sans transferts manuels.',
+        title: 'Une information claire en un coup d’œil',
+        text: 'La console infirmière affiche le numéro de chambre et de lit des appels entrants ; des couleurs et sonneries différentes signalent le type d’appel pour une réponse rapide.',
       },
       {
-        title: 'Communication interne instantanée',
-        text: 'Postes IP, intercoms SIP et paging pour joindre un service, un bureau ou une salle en quelques secondes.',
+        title: 'Appel instantané, soins continus',
+        text: 'Connexion de multiples appareils : en cas d’urgence, le patient déclenche un appel d’aide à tout moment et depuis n’importe quel point de la chambre ou de la salle de bain.',
       },
       {
-        title: 'Traçabilité des appels',
-        text: 'Enregistrement local des conversations (selon configuration Zycoo, ~400 h sur T100 ou ~30 000 h sur T200/T600) et journal des appels.',
+        title: 'Plusieurs moyens d’alerte',
+        text: 'Voyants de porte, affichages de couloir, annonces sonores et renvoi vers des appareils mobiles permettent aux soignants d’agir rapidement.',
       },
       {
-        title: 'Évolutif avec l’établissement',
-        text: 'De 100 à 600 extensions selon le PBX ; ajout de postes, de sites ou de passerelles pour les lignes et postes analogiques existants.',
+        title: 'Déploiement simple, configuration centralisée',
+        text: 'Collecte des informations des appareils via l’application Device Link, synchronisation Bluetooth avec la console A320i et configuration centralisée des extensions.',
+      },
+      {
+        title: 'Intégration multi-systèmes',
+        text: 'S’intègre au système de diffusion et aux portiers Fanvil : annonces d’urgence, diffusion par zone, appel en un clic et ouverture de porte à distance.',
       },
     ],
-    architectureIntro:
-      'Architecture type : les postes convergent vers le PBX Zycoo, qui gère les appels internes, l’enregistrement et les accès opérateurs, tandis que les serveurs hébergent les applications de l’établissement.',
-    tiers: [
-      {
-        tier: '01',
-        title: 'Postes & terminaux',
-        items: [
-          {
-            name: 'Fanvil V61G',
-            detail: 'Postes IP d’accueil et de bureau : voix HD, Gigabit, PoE, 6 voies de conférence.',
-            product: 'fanvil-v61g',
-          },
-          {
-            name: 'Fanvil V65',
-            detail: 'Standard et postes dirigeants : écran 4,3", 20 lignes SIP, jusqu’à 45 touches DSS.',
-            product: 'fanvil-v65',
-          },
-          {
-            name: 'Postes analogiques existants',
-            detail: 'Conservés via les modules FXS-200 (T100 / T100-A4) ou une passerelle FXS compatible.',
-          },
-        ],
-      },
-      {
-        tier: '02',
-        title: 'Réseau local',
-        items: [
-          {
-            name: 'Câblage cuivre Cat6 / Cat6A',
-            detail: 'Brassage certifié EN 50173 et alimentation PoE des postes Fanvil (IEEE 802.3af).',
-          },
-          {
-            name: 'Wi-Fi professionnel',
-            detail: 'Couverture WPA2 / WPA3 avec gestion centralisée pour les zones administratives et de consultation.',
-          },
-        ],
-      },
-      {
-        tier: '03',
-        title: 'Cœur de services',
-        items: [
-          {
-            name: 'Zycoo CooVox T200',
-            detail: 'PBX IP : IVR, files d’attente, messagerie vocale, enregistrement local, Hot Standby.',
-            product: 'zycoo-coovox-t200',
-          },
-          {
-            name: 'Zycoo CooVox T600',
-            detail: 'Jusqu’à 600 extensions et 150 appels simultanés pour les grands sites, avec modules FXO/FXS ou PRI.',
-            product: 'zycoo-coovox-t600',
-          },
-          {
-            name: 'Dell PowerEdge R360',
-            detail: 'Serveur 1U pour les applications métier, la sauvegarde et la supervision.',
-            product: 'dell-poweredge-r360',
-          },
-        ],
-      },
-      {
-        tier: '04',
-        title: 'Accès externe & continuité',
-        items: [
-          {
-            name: 'Trunks SIP / IMS',
-            detail: 'Raccordement aux opérateurs ; trunks illimités sur CooVox.',
-          },
-          {
-            name: 'Lignes analogiques & PRI',
-            detail: 'Modules FXO-200, modules FXO/FXS ou PRI E1/T1 selon le PBX retenu.',
-          },
-          {
-            name: 'Accès distant',
-            detail: 'CooTeam (desktop, mobile, web) et Remote Connect via un plan annuel CooVox Care.',
-          },
-        ],
-      },
-    ],
+    topology: {
+      src: '/media/solutions/medical/topologie.jpg',
+      alt: 'Schéma de topologie de la solution médicale Fanvil : console A320i au poste infirmier, intercoms de chambre, voyants CL-01, affichages CMD-01 et entrée d’hôpital',
+      caption:
+        'Schéma de topologie officiel Fanvil : la console A320i, les intercoms de chambre, les voyants CL-01 et les affichages CMD-01 convergent via le réseau IP.',
+    },
+    scenario: {
+      src: '/media/solutions/medical/scenario.jpg',
+      alt: 'Scénario d’application de la solution médicale Fanvil : poste infirmier, médecin, pharmacie, chambre, couloir et clinique',
+      caption:
+        'Scénario d’application officiel Fanvil : soignants, chambres, couloirs, clinique et pharmacie échangent via le système d’appel et de diffusion.',
+    },
     products: [
-      'fanvil-v61g',
-      'fanvil-v65',
-      'zycoo-coovox-t200',
-      'zycoo-coovox-t600',
-      'dell-poweredge-r360',
-      'hpe-proliant-dl320-gen11',
-    ],
-    families: [
-      'telephonie-ip-proprietaire',
-      'cablage-structure-cuivre-rj45',
-      'reseau-sans-fil-professionnel',
-      'serveurs-fichiers-applications-sauvegarde',
+      'fanvil-a320i',
+      'fanvil-y501',
+      'fanvil-x305',
+      'fanvil-cl01',
+      'fanvil-cmd01',
+      'fanvil-kt10-kt20',
+      'fanvil-kt30',
+      'fanvil-kt31',
     ],
     notes: [
-      'Périmètre : téléphonie IP, réseau local et serveurs. Pour un système d’appel infirmière (console A320i, intercoms Y501, poste X305, voyants CL-01…), Fanvil propose une solution dédiée : parlons-en pour l’intégrer à votre projet.',
-      'Les fonctions citées dépendent du modèle de PBX et des licences applicables (CooTeam Business, CooVox Care). Prix et configuration sur devis.',
+      'Textes traduits et adaptés de la page Medical Solution officielle Fanvil ; les schémas et illustrations sont les visuels officiels Fanvil (libellés d’origine en anglais).',
+      'La compatibilité entre équipements (console, intercoms, voyants, boutons) et les fonctions disponibles dépendent du firmware et de la configuration retenus. Prix et configuration sur devis.',
     ],
     source: 'https://fanvil.com/solution/MedicalSolution.html',
-    sourceLabel: 'fanvil.com — Medical Solution (appel infirmière)',
+    sourceLabel: 'fanvil.com — Medical Solution',
   },
   {
     slug: 'hotellerie',
@@ -143,107 +85,62 @@ export const SHOP_SOLUTIONS: ShopSolution[] = [
     shortName: 'Hôtellerie',
     sector: 'Hôtels, résidences, restaurants',
     eyebrow: 'Solution · Hôtellerie',
-    tagline: 'Accueil, réception et services : une téléphonie pensée pour l’expérience client.',
+    tagline: 'Téléphonie, interphonie et diffusion unifiées pour les hôtels de taille petite et moyenne.',
     intro:
-      'Équiper la réception, les étages, la restauration et l’administration d’un système de communication unifié, de l’accueil téléphonique aux postes internes et aux annonces.',
+      'La solution hôtelière Fanvil réunit téléphonie, interphonie, diffusion et contrôle d’accès sur une infrastructure IP unifiée. Elle simplifie le travail de l’accueil, de la réception et des services, et s’intègre aux systèmes existants (téléphonie, interphonie, diffusion, vidéosurveillance).',
     image: '/media/solutions/hotellerie.jpg',
     imageAlt: 'Hall et réception d’un hôtel, photo d’illustration',
-    imageCredit: PEXELS_NOTE,
-    value: [
-      {
-        title: 'Réception centralisée',
-        text: 'Standard, renvois et files d’attente pour orienter les appels (réservations, réception, room service) vers le bon service.',
-      },
-      {
-        title: 'Postes dans chaque service',
-        text: 'Postes IP Fanvil pour les bureaux, la réception et les back-offices ; postes analogiques existants conservés via modules FXS.',
-      },
-      {
-        title: 'Annonces et informations',
-        text: 'Messages et annonces diffusés depuis les interfaces Zycoo (CooTeam, Operator Panel) ; information des clients via l’affichage dynamique.',
-      },
-      {
-        title: 'Sécurité et continuité',
-        text: 'Hot Standby du PBX (second CooVox appairé), alimentation PoE des postes et enregistrement local des appels.',
-      },
-    ],
-    architectureIntro:
-      'Architecture type : la réception et les services partagent le même PBX ; les appels externs arrivent par trunk SIP ou lignes analogiques, et l’enregistrement local reste sur le CooVox.',
-    tiers: [
-      {
-        tier: '01',
-        title: 'Postes & terminaux',
-        items: [
-          {
-            name: 'Fanvil V60P',
-            detail: 'Postes IP pour les services et back-offices : écran couleur 2,4", 4 lignes SIP, PoE.',
-            product: 'fanvil-v60p',
-          },
-          {
-            name: 'Fanvil V65',
-            detail: 'Poste de réception : écran 4,3" inclinable, 20 lignes SIP, jusqu’à 45 touches DSS.',
-            product: 'fanvil-v65',
-          },
-          {
-            name: 'Fanvil V66 Pro',
-            detail: 'Poste tactile 7" avec combiné Bluetooth BTH60 fourni.',
-            product: 'fanvil-v66-pro',
-          },
-        ],
-      },
-      {
-        tier: '02',
-        title: 'Réseau local',
-        items: [
-          {
-            name: 'Câblage cuivre PoE',
-            detail: 'Cat6 / Cat6A certifié EN 50173 pour les postes et bornes Wi-Fi.',
-          },
-          {
-            name: 'Wi-Fi professionnel',
-            detail: 'Couverture WPA2 / WPA3 pour les espaces communs et les bureaux.',
-          },
-        ],
-      },
-      {
-        tier: '03',
-        title: 'Cœur de services',
-        items: [
-          {
-            name: 'Zycoo CooVox T100',
-            detail: 'PBX compact : 100 extensions, 50 appels simultanés, 2 ports analogiques (FXO ou FXS).',
-            product: 'zycoo-coovox-t100',
-          },
-          {
-            name: 'Zycoo CooVox T200',
-            detail: '200 extensions et 80 appels simultanés, modules FXO/FXS et HDD 2 To pour l’enregistrement.',
-            product: 'zycoo-coovox-t200',
-          },
-          {
-            name: 'Dell PowerEdge T360',
-            detail: 'Serveur tour pour le PMS, les applications de gestion et la sauvegarde.',
-            product: 'dell-poweredge-t360',
-          },
-        ],
-      },
-      {
-        tier: '04',
-        title: 'Accès externe & usages',
-        items: [
-          {
-            name: 'Trunks SIP',
-            detail: 'Raccordement opérateur pour les appels entrants et sortants.',
-          },
-          {
-            name: 'Lignes analogiques',
-            detail: 'Modules FXO-200 (T100 / T100-A4) ou modules FXO/FXS sur T200 selon les lignes existantes.',
-          },
-          {
-            name: 'Mobilité du personnel',
-            detail: 'CooTeam sur mobile pour les équipes itinérantes ; Remote Connect via CooVox Care.',
-          },
-        ],
-      },
+    imageCredit: `${PEXELS_NOTE} Planches de présentation : documentation officielle Fanvil (Hotel Solution).`,
+    value: [],
+    board: [
+      board(
+        'hotellerie',
+        'board-1.webp',
+        'Planche Fanvil sur les défis des hôtels de taille petite et moyenne taille : budgets limités, maintenance complexe, manque de personnel, formation, équipements sous-utilisés',
+        'Les défis des hôtels de taille petite et moyenne : budgets, maintenance, personnel et équipements existants.'
+      ),
+      board(
+        'hotellerie',
+        'board-2.webp',
+        'Vue d’ensemble Fanvil « Audio and Video IoT Solutions » : 2-Wire, périphériques de réunion, téléphonie, portiers, diffusion, interphonie et contrôle d’accès sur un réseau unifié',
+        'Solutions audio et vidéo IoT : un réseau unifié pour la téléphonie, l’interphonie, la diffusion et le contrôle d’accès.'
+      ),
+      board(
+        'hotellerie',
+        'board-3.webp',
+        'Schéma de topologie de la solution hôtelière Fanvil : panneau IoT, points d’accès Wi-Fi, réseau local, postes IP, intercoms et diffusion',
+        'Schéma de topologie : équipements Wi-Fi, téléphonie IP, interphonie et diffusion reliés au réseau local.'
+      ),
+      board(
+        'hotellerie',
+        'board-4.webp',
+        'Intégration des communications unifiées dans l’hôtel : téléphonie, interphonie, diffusion et vidéosurveillance sur une même plateforme',
+        'Intégration des communications unifiées : interphonie, diffusion, téléphonie et vidéosurveillance.'
+      ),
+      board(
+        'hotellerie',
+        'board-5.webp',
+        'Prévention, traitement en cours et revue après incident : caméra IA, alarme et analyse pour la sécurité de l’hôtel',
+        'Prévention, traitement en temps réel et revue après incident.'
+      ),
+      board(
+        'hotellerie',
+        'board-6.webp',
+        'Excellence opérationnelle : moins de maintenance, plus de productivité et de satisfaction client grâce à l’intégration des systèmes',
+        'Excellence opérationnelle : moins de maintenance, plus de disponibilité pour les équipes.'
+      ),
+      board(
+        'hotellerie',
+        'board-7.webp',
+        'Retour d’expérience officiel Fanvil : présentation du projet et des objectifs obtenus',
+        'Retour d’expérience officiel Fanvil présenté dans la documentation de la solution.'
+      ),
+      board(
+        'hotellerie',
+        'board-8.webp',
+        'Fonctions clés et valeur de la solution hôtelière Fanvil : téléphonie IP, diffusion et intercom, portiers et interphonie',
+        'Fonctions clés et valeur de la solution : téléphonie IP, diffusion, intercom et portiers.'
+      ),
     ],
     products: [
       'fanvil-v60p',
@@ -253,16 +150,12 @@ export const SHOP_SOLUTIONS: ShopSolution[] = [
       'zycoo-coovox-t200',
       'dell-poweredge-t360',
     ],
-    families: [
-      'telephonie-ip-proprietaire',
-      'affichage-dynamique',
-      'reseau-sans-fil-professionnel',
-      'audio-sonorisation-et-visioconference',
-    ],
     notes: [
-      'Périmètre : téléphonie IP, réseau local, affichage et informatique. Les fonctions de standard (réveil, musique d’attente, annonces) sont assurées par le PBX Zycoo selon configuration et licences.',
-      'Aucun tarif n’est affiché : la configuration et le devis sont établis selon le nombre de postes, de lignes et de sites.',
+      'Les planches présentées sont les visuels officiels de la page Hotel Solution de Fanvil (libellés d’origine en anglais) ; les produits associés ci-dessous sont ceux que nous déployons pour la téléphonie, l’accueil et l’informatique de l’hôtel.',
+      'Prix et configuration sur devis selon le nombre de postes, de lignes et de sites.',
     ],
+    source: 'https://fanvil.com/solution/Hotel.html',
+    sourceLabel: 'fanvil.com — Hotel Solution',
   },
   {
     slug: 'education',
@@ -270,125 +163,61 @@ export const SHOP_SOLUTIONS: ShopSolution[] = [
     shortName: 'Éducation',
     sector: 'Écoles, universités, centres de formation',
     eyebrow: 'Solution · Éducation',
-    tagline: 'Relier les salles, l’administration et les campus sur un même réseau.',
+    tagline: 'Téléphonie, interphonie, diffusion et contrôle d’accès pour un campus plus sûr.',
     intro:
-      'Un système de communication adapté aux établissements : standard et scolarité, postes pour l’administration, serveur de fichiers, réseau Wi-Fi maîtrisé et équipements pour les salles de réunion et amphis.',
-    image: '/media/solutions/education.jpg',
-    imageAlt: 'Étudiants dans un amphithéâtre universitaire, photo d’illustration',
-    imageCredit: PEXELS_NOTE,
+      'La solution éducation Fanvil intègre la téléphonie, le contrôle d’accès vidéo, l’interphonie d’urgence, la diffusion publique, l’intercom sans fil, la conférence multipartite et la vidéosurveillance. Elle aide les établissements à réduire leurs investissements, à simplifier les opérations quotidiennes et à améliorer la collaboration.',
+    image: '/media/solutions/education/hero.jpg',
+    imageAlt: 'Illustration officielle Fanvil de la solution éducation : téléphonie, interphonie, diffusion et contrôle d’accès',
+    imageCredit: FANVIL_VISUALS,
     value: [
       {
-        title: 'Standard et scolarité joignables',
-        text: 'Files d’attente et renvois pour l’accueil, la scolarité et la direction.',
+        title: 'Créer un environnement d’apprentissage sûr',
+        text: 'Les intercoms et haut-parleurs IP intègrent détection sonore, alarmes de cri et reconnaissance de mots-clés pour renforcer la protection des élèves et du personnel.',
       },
       {
-        title: 'Postes pour l’administration et les salles',
-        text: 'Postes IP Fanvil alimentés en PoE et provisionnés automatiquement (PnP) depuis le PBX.',
+        title: 'Étendre les capacités du personnel',
+        text: 'L’interphonie et la surveillance environnementale des bornes de diffusion améliorent la perception de l’environnement et permettent une réponse rapide par la voix.',
       },
       {
-        title: 'Salles de réunion et amphis',
-        text: 'Visioconférence, projection sans fil et sonorisation pour les réunions pédagogiques.',
+        title: 'Renforcer la connaissance de la situation',
+        text: 'Intercoms et bornes de diffusion compatibles SIP et ONVIF s’intègrent aux systèmes de vidéosurveillance : le centre de contrôle dispose d’une vision complète des élèves et du personnel.',
       },
       {
-        title: 'Réseau et Wi-Fi maîtrisés',
-        text: 'Câblage certifié, Wi-Fi WPA2 / WPA3 et segmentation VLAN entre administration, pédagogie et invités.',
+        title: 'Réduire les investissements, améliorer la collaboration',
+        text: 'Interphonie, diffusion, téléphonie et alarme vidéo réunies dans une seule solution ; en situation d’urgence, la collaboration est plus efficiente.',
       },
     ],
-    architectureIntro:
-      'Architecture type : un PBX Zycoo pour la voix, un serveur local pour les fichiers et applications pédagogiques, et un réseau segmenté pour les postes, le Wi-Fi et les équipements de salle.',
-    tiers: [
-      {
-        tier: '01',
-        title: 'Postes & terminaux',
-        items: [
-          {
-            name: 'Fanvil V61G',
-            detail: 'Postes administratifs : écran couleur 2,4", 4 lignes SIP, Gigabit et PoE.',
-            product: 'fanvil-v61g',
-          },
-          {
-            name: 'Fanvil V64',
-            detail: 'Scolarité et secrétariat : 12 lignes SIP, jusqu’à 21 touches DSS, Wi-Fi 2,4 / 5 GHz.',
-            product: 'fanvil-v64',
-          },
-          {
-            name: 'CooTeam',
-            detail: 'Application desktop, mobile et web pour les enseignants et l’administration ; chat et réunions audio avec CooTeam Business.',
-          },
-        ],
-      },
-      {
-        tier: '02',
-        title: 'Réseau local',
-        items: [
-          {
-            name: 'Câblage cuivre & fibre',
-            detail: 'Cat6 / Cat6A et fibre optique pour relier les bâtiments, avec brassage et VLAN.',
-          },
-          {
-            name: 'Wi-Fi professionnel',
-            detail: 'Couverture WPA2 / WPA3 avec gestion centralisée et réseau invités séparé.',
-          },
-        ],
-      },
-      {
-        tier: '03',
-        title: 'Cœur de services',
-        items: [
-          {
-            name: 'Zycoo CooVox T100-A4',
-            detail: '100 extensions et 4 ports analogiques pour les lignes et postes existants.',
-            product: 'zycoo-coovox-t100-a4',
-          },
-          {
-            name: 'Zycoo CooVox T200',
-            detail: '200 extensions, 80 appels simultanés, modules analogiques et enregistrement local.',
-            product: 'zycoo-coovox-t200',
-          },
-          {
-            name: 'HPE ProLiant ML30 Gen11',
-            detail: 'Serveur tour pour les fichiers pédagogiques, applications et sauvegarde.',
-            product: 'hpe-proliant-ml30-gen11',
-          },
-        ],
-      },
-      {
-        tier: '04',
-        title: 'Accès externe & usages',
-        items: [
-          {
-            name: 'Trunks SIP',
-            detail: 'Lignes opérateur pour l’établissement ; jusqu’à 2 PRI sur le T600 pour les grands sites.',
-          },
-          {
-            name: 'Salles de réunion & amphis',
-            detail: 'Projection sans fil, visioconférence et sonorisation (gammes audiovisuelles Rubis).',
-          },
-          {
-            name: 'Accès distant',
-            detail: 'CooTeam et Remote Connect via CooVox Care pour les enseignants et l’administration.',
-          },
-        ],
-      },
-    ],
+    topology: {
+      src: '/media/solutions/education/topologie.jpg',
+      alt: 'Schéma de topologie de la solution éducation Fanvil : centre de contrôle, réseau LAN, accueil, salles de classe, parking, portails et dortoirs, sécurité et espaces publics',
+      caption:
+        'Schéma de topologie officiel Fanvil : du centre de contrôle (A320i, intercom sans fil, passerelle W712) aux salles de classe, parkings, portails, sécurité et espaces publics.',
+    },
+    scenario: {
+      src: '/media/solutions/education/scenario.jpg',
+      alt: 'Scénario d’application de la solution éducation Fanvil',
+      caption: 'Scénario d’application officiel Fanvil pour un campus.',
+    },
+    brochure: {
+      href: 'https://www.fanvil.com/upload/files/20250108/1605200t2r.pdf',
+      label: 'Brochure de la solution Fanvil (PDF)',
+    },
     products: [
-      'fanvil-v61g',
-      'fanvil-v64',
-      'zycoo-coovox-t100-a4',
-      'zycoo-coovox-t200',
-      'hpe-proliant-ml30-gen11',
-    ],
-    families: [
-      'telephonie-ip-proprietaire',
-      'cablage-structure-cuivre-rj45',
-      'reseau-sans-fil-professionnel',
-      'projection-sans-fil',
-      'audio-sonorisation-et-visioconference',
+      'fanvil-i16v',
+      'fanvil-pa2s',
+      'fanvil-a212',
+      'fanvil-a12',
+      'fanvil-a233',
+      'fanvil-i67',
+      'fanvil-broadcast-intercom',
+      'linkvil-w712',
     ],
     notes: [
-      'Périmètre : téléphonie IP, réseau, serveur et équipements audiovisuels. Les licences CooTeam Business et CooVox Care sont optionnelles.',
-      'Configuration et devis établis selon le nombre de postes, de salles et de sites.',
+      'Textes traduits et adaptés de la page Educational Solution officielle Fanvil ; les schémas et illustrations sont les visuels officiels Fanvil (libellés d’origine en anglais).',
+      'Les fonctions disponibles dépendent des équipements, de la version logicielle et des systèmes raccordés (vidéosurveillance, IPBX tiers). Prix et configuration sur devis.',
     ],
+    source: 'https://www.fanvil.com/solution/Educational.html',
+    sourceLabel: 'fanvil.com — Educational Solution',
   },
   {
     slug: 'industrie',
@@ -396,110 +225,56 @@ export const SHOP_SOLUTIONS: ShopSolution[] = [
     shortName: 'Industrie',
     sector: 'Sites industriels, entrepôts, logistique',
     eyebrow: 'Solution · Industrie',
-    tagline: 'Une communication robuste entre bureaux, ateliers et sites logistiques.',
+    tagline: 'Téléphonie IP, diffusion, interphonie et contrôle d’accès pour les sites industriels.',
     intro:
-      'Relier les bureaux, les ateliers, les quais et les sites distants : postes IP, paging, intercoms, Wi-Fi et serveurs, avec une architecture pensée pour les contraintes du terrain.',
+      'La solution industrielle Fanvil intègre la téléphonie IP, la diffusion, l’interphonie et le contrôle d’accès pour les sites industriels, entrepôts et centres logistiques. Elle décloisonne les systèmes fragmentés, fluidifie la communication entre les équipes terrain et les bureaux et simplifie l’exploitation.',
     image: '/media/solutions/industrie.jpg',
     imageAlt: 'Entrepôt logistique moderne avec rayonnages et postes de travail, photo d’illustration',
-    imageCredit: PEXELS_NOTE,
-    value: [
-      {
-        title: 'Bureaux et ateliers reliés',
-        text: 'Postes IP Fanvil et intercoms SIP pour joindre un atelier, un quai ou un bureau depuis n’importe quel poste.',
-      },
-      {
-        title: 'Annonces et paging',
-        text: 'Groupes de paging Zycoo (jusqu’à 200 participants sur T200 et T600) vers des enceintes SIP compatibles.',
-      },
-      {
-        title: 'Sites distants interconnectés',
-        text: 'Liaison hertzienne point-à-point ou fibre, et téléphonie IP entre sites via le PBX.',
-      },
-      {
-        title: 'Continuité de service',
-        text: 'Hot Standby du PBX, serveurs Dell ou HPE avec alimentations redondantes et sauvegarde.',
-      },
-    ],
-    architectureIntro:
-      'Architecture type : chaque site dispose de son réseau local et de ses postes ; le PBX centralisé gère les appels entre sites, le paging et les accès opérateurs, tandis que les serveurs hébergent ERP, supervision et sauvegarde.',
-    tiers: [
-      {
-        tier: '01',
-        title: 'Postes & terminaux',
-        items: [
-          {
-            name: 'Fanvil V61G',
-            detail: 'Postes bureau et atelier : Gigabit, PoE, 4 lignes SIP, 6 voies de conférence.',
-            product: 'fanvil-v61g',
-          },
-          {
-            name: 'Fanvil V66',
-            detail: 'Poste superviseur : écran tactile 7", Wi-Fi 6, Bluetooth 5.4, 116 touches DSS virtuelles.',
-            product: 'fanvil-v66',
-          },
-          {
-            name: 'Enceintes SIP & intercoms compatibles',
-            detail: 'Diffusion d’annonces et intercom via les groupes de paging du PBX.',
-          },
-        ],
-      },
-      {
-        tier: '02',
-        title: 'Réseau local & liaisons',
-        items: [
-          {
-            name: 'Câblage cuivre & fibre',
-            detail: 'Cat6 / Cat6A en atelier et bureaux, fibre optique pour les liaisons inter-bâtiments.',
-          },
-          {
-            name: 'Faisceaux hertziens point-à-point',
-            detail: 'Liaison privée entre deux sites lorsque le câblage n’est pas possible.',
-          },
-          {
-            name: 'Wi-Fi professionnel',
-            detail: 'Couverture WPA2 / WPA3 pour les zones de stockage et les bureaux.',
-          },
-        ],
-      },
-      {
-        tier: '03',
-        title: 'Cœur de services',
-        items: [
-          {
-            name: 'Zycoo CooVox T200',
-            detail: '200 extensions, 80 appels simultanés, jusqu’à 8 ports analogiques FXO / FXS.',
-            product: 'zycoo-coovox-t200',
-          },
-          {
-            name: 'Zycoo CooVox T600',
-            detail: '600 extensions, 150 appels simultanés, modules analogiques ou PRI E1/T1.',
-            product: 'zycoo-coovox-t600',
-          },
-          {
-            name: 'Dell PowerEdge R660',
-            detail: 'Serveur rack 1U bi-socket pour ERP, supervision et virtualisation.',
-            product: 'dell-poweredge-r660',
-          },
-        ],
-      },
-      {
-        tier: '04',
-        title: 'Accès & continuité',
-        items: [
-          {
-            name: 'Trunks SIP & PRI E1/T1',
-            detail: 'Jusqu’à 2 PRI sur T600 ; lignes analogiques via modules FXO.',
-          },
-          {
-            name: 'Hot Standby',
-            detail: 'Bascule sur un second PBX identique (même modèle, même version logicielle) en cas de défaillance.',
-          },
-          {
-            name: 'Accès distant',
-            detail: 'CooTeam et Remote Connect (CooVox Care) pour les responsables de site.',
-          },
-        ],
-      },
+    imageCredit: `${PEXELS_NOTE} Planches de présentation : documentation officielle Fanvil (Industrial Solution).`,
+    value: [],
+    board: [
+      board(
+        'industrie',
+        'board-1.webp',
+        'Planche Fanvil sur le contexte industriel : systèmes fragmentés, maintenance complexe et environnements exigeants',
+        'Contexte industriel : systèmes fragmentés, maintenance complexe, environnements exigeants.'
+      ),
+      board(
+        'industrie',
+        'board-2.webp',
+        'Vue d’ensemble de la solution industrielle Fanvil : interphonie, téléphonie, portiers, diffusion, contrôle d’accès et vidéosurveillance sur un réseau unifié',
+        'Vue d’ensemble : interphonie, téléphonie, portiers, diffusion, contrôle d’accès et vidéosurveillance sur un réseau unifié.'
+      ),
+      board(
+        'industrie',
+        'board-3.webp',
+        'Schéma de topologie de la solution industrielle Fanvil : centre de contrôle, réseau local, accueil, salles de réunion et de production, quais, portails et entrepôts',
+        'Schéma de topologie : du centre de contrôle aux bureaux, ateliers, quais, portails et entrepôts.'
+      ),
+      board(
+        'industrie',
+        'board-4.webp',
+        'Valeur de la solution industrielle Fanvil : intégrée et efficace, sûre et fiable, évolutive',
+        'Valeur de la solution : intégrée et efficace, sûre et fiable, évolutive.'
+      ),
+      board(
+        'industrie',
+        'board-5.webp',
+        'Prévention, traitement en cours et revue après incident sur un site industriel',
+        'Prévention, traitement en temps réel et revue après incident.'
+      ),
+      board(
+        'industrie',
+        'board-6.webp',
+        'Étude de cas officielle Fanvil présentée dans la documentation de la solution industrielle',
+        'Étude de cas officielle Fanvil présentée dans la documentation de la solution.'
+      ),
+      board(
+        'industrie',
+        'board-7.webp',
+        'Produits d’application et résultats du projet dans la documentation Fanvil de la solution industrielle',
+        'Produits d’application et résultats du projet (documentation officielle Fanvil).'
+      ),
     ],
     products: [
       'fanvil-v61g',
@@ -509,16 +284,11 @@ export const SHOP_SOLUTIONS: ShopSolution[] = [
       'dell-poweredge-r660',
       'hpe-proliant-dl360-gen11',
     ],
-    families: [
-      'faisceaux-hertziens-point-a-point',
-      'cablage-structure-cuivre-rj45',
-      'fibre-optique-et-backbone',
-      'telephonie-ip-proprietaire',
-      'serveurs-fichiers-applications-sauvegarde',
-    ],
     notes: [
-      'Périmètre : téléphonie IP, réseaux et serveurs. Les passerelles et enceintes SIP compatibles sont choisies selon les zones à couvrir.',
+      'Les planches présentées sont les visuels officiels de la page Industrial Solution de Fanvil (libellés d’origine en anglais) ; les produits associés ci-dessous sont ceux que nous déployons pour la téléphonie, les réseaux et les serveurs du site.',
       'Prix et configuration sur devis, selon le nombre de postes, de sites et les modules retenus.',
     ],
+    source: 'https://fanvil.com/solution/IndustrialSolution.html',
+    sourceLabel: 'fanvil.com — Industrial Solution',
   },
 ];

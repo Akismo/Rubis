@@ -66,6 +66,16 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/boutique/collections/fanvil-medical" className="transition-colors hover:text-ivory">
+                    Fanvil Medical Solution
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/boutique/collections/fanvil-education" className="transition-colors hover:text-ivory">
+                    Fanvil Educational Solution
+                  </Link>
+                </li>
+                <li>
                   <Link to="/boutique/collections/zycoo-coovox-t-series" className="transition-colors hover:text-ivory">
                     Zycoo CooVox T-Series
                   </Link>
